@@ -269,8 +269,8 @@
                             <div class="text-center py-1">
                                 <p data-i18n="resDailyHeader" class="text-xs text-amber-300 font-bold mb-1">【 1にちあたりの へいきんノルマ 】</p>
                                 <div class="flex items-baseline justify-center space-x-1.5 flex-wrap">
-                                    <span id="resDailyQuota" class="text-2xl sm:text-4xl font-extrabold text-amber-300 tracking-wider break-all">0</span>
-                                    <span data-i18n="unitPiecePerDay" class="text-xs sm:text-sm font-bold text-white">こ / にち</span>
+                                    <span id="resDailyQuota" class="text-4xl sm:text-5xl font-extrabold text-amber-300 tracking-wider break-all drop-shadow-[0_0_8px_rgba(250,204,21,0.4)]">0</span>
+                                    <span data-i18n="unitPiecePerDay" class="text-sm sm:text-base font-bold text-white">こ / にち</span>
                                 </div>
                                 <p id="resPerRunText" class="text-xs text-slate-200 mt-2 leading-relaxed">
                                     ▶ もくひょうと しょじすうを いれると けいさんします
@@ -280,10 +280,10 @@
                             <div>
                                 <div class="flex justify-between text-xs text-amber-200 mb-1">
                                     <span data-i18n="resProgressLabel">たっせいりつ</span>
-                                    <span id="resProgressPercent" class="font-bold text-emerald-300">0.0%</span>
+                                    <span id="resProgressPercent" class="font-bold text-rose-300">0.0%</span>
                                 </div>
-                                <div class="w-full bg-black border-2 border-white h-3.5 p-0.5">
-                                    <div id="resProgressBar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
+                                <div class="w-full bg-black border-2 border-white h-4 p-0.5">
+                                    <div id="resProgressBar" class="bg-rose-400 h-full transition-all duration-300" style="width: 0%"></div>
                                 </div>
                             </div>
                         </div>
@@ -466,9 +466,9 @@
                 </div>
                 <div class="bg-black rounded-md px-3.5 sm:px-4 py-2.5 sm:py-3 text-left sm:text-right border-2 border-white shrink-0">
                     <span data-i18n="detailDailyLabel" class="block text-xs text-amber-300 font-bold">1にちの もくひょうめやす</span>
-                    <div class="flex items-baseline sm:justify-end space-x-1 mt-0.5">
-                        <span id="detailDailyQuota" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">0</span>
-                        <span data-i18n="unitPiecePerDay" class="text-xs text-white font-bold">こ / にち</span>
+                    <div class="flex items-baseline sm:justify-end space-x-1.5 mt-0.5">
+                        <span id="detailDailyQuota" class="text-3xl sm:text-4xl font-extrabold text-emerald-300 tracking-wide">0</span>
+                        <span data-i18n="unitPiecePerDay" class="text-xs sm:text-sm text-white font-bold">こ / にち</span>
                     </div>
                     <span id="detailQuotaDeltaBadge" class="block text-xs text-amber-200 mt-1"></span>
                 </div>
@@ -542,10 +542,10 @@
             <div class="mt-4 sm:mt-5">
                 <div class="flex justify-between text-xs text-amber-200 mb-1.5">
                     <span data-i18n="detailProgressLabel" class="font-bold">ぜんたいの たっせいど</span>
-                    <span id="detailProgressPercent" class="font-bold text-emerald-300">0.0%</span>
+                    <span id="detailProgressPercent" class="font-bold text-rose-300">0.0%</span>
                 </div>
                 <div class="w-full bg-black border-2 border-white h-4 p-0.5">
-                    <div id="detailProgressBar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
+                    <div id="detailProgressBar" class="bg-rose-400 h-full transition-all duration-300" style="width: 0%"></div>
                 </div>
             </div>
         </div>
@@ -577,6 +577,11 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <span data-i18n="detailModeSwitchLabel" class="font-bold text-white">記録モード:</span>
                     <input type="hidden" id="detailRecordModeInput" value="daily">
+            <!-- モード切替バー -->
+            <div class="px-4 sm:px-5 py-2.5 bg-black border-b-2 border-white/40 flex flex-wrap items-center justify-between gap-2.5 text-xs text-amber-200">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span data-i18n="detailModeSwitchLabel" class="font-bold text-white">記録モード:</span>
+                    <input type="hidden" id="detailRecordModeInput" value="daily">
                     <div class="inline-flex rounded-md border border-white/60 overflow-hidden">
                         <button type="button" id="detailModeBtnDaily" onclick="setDetailRecordMode('daily')"
                             class="px-2.5 py-1.5 text-xs font-bold bg-amber-400 text-black transition-colors">
@@ -588,11 +593,6 @@
                         </button>
                     </div>
                 </div>
-                <button type="button" onclick="openForgotCountModal()"
-                    class="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-md bg-cyan-950 hover:bg-cyan-400 text-cyan-200 hover:text-black border border-cyan-400 font-bold transition-colors flex items-center space-x-1.5 tap-bounce shrink-0">
-                    <i class="fa-solid fa-calculator"></i>
-                    <span data-i18n="forgotCountBtn">総所持数から増加分を自動計算</span>
-                </button>
             </div>
 
             <!-- 日程一覧コンテナ -->
@@ -1190,10 +1190,37 @@
             if (!hasLogged) {
                 return { label: 'ランク なし', badgeClass: 'bg-slate-900 text-slate-400 border-slate-500' };
             }
-            if (pct >= 100) return { label: 'ランク S', badgeClass: 'bg-amber-400 text-black border-white' };
-            else if (pct >= 70) return { label: 'ランク A', badgeClass: 'bg-emerald-400 text-black border-white' };
-            else if (pct >= 30) return { label: 'ランク B', badgeClass: 'bg-cyan-400 text-black border-white' };
-            return { label: 'ランク C', badgeClass: 'bg-black text-amber-300 border-amber-400' };
+            if (pct >= 100) {
+                return { label: '★ ランク S', badgeClass: 'bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-black border-white shadow-[0_0_10px_rgba(250,204,21,0.65)]' };
+            } else if (pct >= 70) {
+                return { label: '◆ ランク A', badgeClass: 'bg-emerald-400 text-black border-white shadow-[0_0_8px_rgba(52,211,153,0.45)]' };
+            } else if (pct >= 30) {
+                return { label: '▲ ランク B', badgeClass: 'bg-sky-400 text-black border-white' };
+            }
+            return { label: '● ランク C', badgeClass: 'bg-rose-950/90 text-rose-300 border-rose-400' };
+        }
+
+        function getProgressColorTheme(pct) {
+            if (pct >= 100) {
+                return {
+                    barClass: 'bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 shadow-[0_0_10px_rgba(250,204,21,0.7)]',
+                    textClass: 'text-amber-300'
+                };
+            } else if (pct >= 70) {
+                return {
+                    barClass: 'bg-emerald-400',
+                    textClass: 'text-emerald-300'
+                };
+            } else if (pct >= 30) {
+                return {
+                    barClass: 'bg-sky-400',
+                    textClass: 'text-sky-300'
+                };
+            }
+            return {
+                barClass: 'bg-rose-400',
+                textClass: 'text-rose-300'
+            };
         }
 
         let activeCalendarTarget = null;
@@ -1349,12 +1376,17 @@
 
             const dailyQuota = remaining === 0 ? 0 : Math.ceil(remaining / diffDays);
             const progressPct = target > 0 ? Math.min(100, (current / target) * 100) : 0;
+            const progTheme = getProgressColorTheme(progressPct);
 
             document.getElementById('resRemaining').textContent = formatGameNumber(remaining);
             document.getElementById('resDays').textContent = diffDays.toLocaleString('ja-JP');
             document.getElementById('resDailyQuota').textContent = formatGameNumber(dailyQuota);
-            document.getElementById('resProgressPercent').textContent = `${progressPct.toFixed(1)}%`;
-            document.getElementById('resProgressBar').style.width = `${progressPct}%`;
+            const resPctEl = document.getElementById('resProgressPercent');
+            const resBarEl = document.getElementById('resProgressBar');
+            resPctEl.textContent = `${progressPct.toFixed(1)}%`;
+            resPctEl.className = `font-bold ${progTheme.textClass}`;
+            resBarEl.className = `${progTheme.barClass} h-full transition-all duration-300`;
+            resBarEl.style.width = `${progressPct}%`;
 
             const perRunEl = document.getElementById('resPerRunText');
             if (!startStr || !endStr) {
@@ -1757,8 +1789,13 @@
 
             document.getElementById('detailCurrentTotal').textContent = formatGameNumber(totalCurrent);
             document.getElementById('detailRemainingTotal').textContent = formatGameNumber(remaining);
-            document.getElementById('detailProgressPercent').textContent = `${pct.toFixed(1)}%`;
-            document.getElementById('detailProgressBar').style.width = `${pct}%`;
+            const detailProgTheme = getProgressColorTheme(pct);
+            const detailPctEl = document.getElementById('detailProgressPercent');
+            const detailBarEl = document.getElementById('detailProgressBar');
+            detailPctEl.textContent = `${pct.toFixed(1)}%`;
+            detailPctEl.className = `font-bold ${detailProgTheme.textClass}`;
+            detailBarEl.className = `${detailProgTheme.barClass} h-full transition-all duration-300`;
+            detailBarEl.style.width = `${pct}%`;
 
             const totalDays = dayInputs.length;
             let runningCollected = baseAmount;
@@ -1969,6 +2006,7 @@
                 const remaining = Math.max(0, target - current);
                 const dailyQuota = remaining === 0 ? 0 : Math.ceil(remaining / diffDays);
                 const pct = target > 0 ? Math.min(100, (current / target) * 100) : 0;
+                const cardProgTheme = getProgressColorTheme(pct);
                 const isCompleted = remaining === 0 && target > 0;
 
                 const totalPeriodDays = Math.max(1, buildDateRangeArray(itemStartDate, endDate).length);
@@ -2012,21 +2050,21 @@
                         </div>
 
                         <div onclick="openGoalDetail(${index})" class="mt-3 pt-3 border-t border-white/20 cursor-pointer space-y-2">
-                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs">
                                 <div>
                                     <span class="text-slate-300">${t('cardDailyQuotaLabel')}</span>
-                                    <strong class="text-base sm:text-lg font-extrabold text-amber-300 ml-1">${formatGameNumber(dailyQuota)}</strong>
-                                    <span class="text-white font-bold"> ${t('unitPiecePerDay')}</span>
+                                    <strong class="text-xl sm:text-2xl font-extrabold text-amber-300 ml-1">${formatGameNumber(dailyQuota)}</strong>
+                                    <span class="text-white font-bold text-xs sm:text-sm"> ${t('unitPiecePerDay')}</span>
                                 </div>
                                 <div class="text-right">
                                     <span class="text-white font-bold">${formatGameNumber(current)}</span>
                                     <span class="text-slate-400"> / ${formatGameNumber(target)} ${t('unitPiece')}</span>
-                                    <span class="ml-1.5 font-bold text-emerald-300">(${pct.toFixed(1)}%)</span>
+                                    <span class="ml-1.5 font-bold ${cardProgTheme.textClass}">(${pct.toFixed(1)}%)</span>
                                 </div>
                             </div>
 
-                            <div class="w-full bg-black border border-white h-2.5 p-0.5">
-                                <div class="bg-emerald-400 h-full transition-all duration-300" style="width: ${pct}%"></div>
+                            <div class="w-full bg-black border border-white h-3 p-0.5">
+                                <div class="${cardProgTheme.barClass} h-full transition-all duration-300" style="width: ${pct}%"></div>
                             </div>
 
                             <div class="flex justify-end">
