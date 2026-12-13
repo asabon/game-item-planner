@@ -1076,8 +1076,61 @@
             applyScriptMode();
         }
 
+        function hasUnitInActiveValues() {
+            const unitPattern = /[a-zA-Z]/;
+
+            // 入力フォーム・詳細フォーム内の値をチェック
+            const fieldIds = ['targetAmountInput', 'currentAmountInput', 'detailTargetInput', 'detailBaseAmountInput'];
+            for (const id of fieldIds) {
+                const el = document.getElementById(id);
+                if (el && unitPattern.test(el.value)) return true;
+            }
+
+            // 詳細画面の日別入力欄をチェック
+            const dayInputs = document.querySelectorAll('.detail-day-input');
+            for (const inp of dayInputs) {
+                if (unitPattern.test(inp.value)) return true;
+            }
+
+            // 保存済みの目標データをチェック
+            for (const row of goalRows) {
+                if (!row) continue;
+                if (unitPattern.test(String(row[1] || '')) || unitPattern.test(String(row[2] || ''))) return true;
+                if (row[6]) {
+                    try {
+                        const meta = JSON.parse(String(row[6]));
+                        if (meta) {
+                            if (unitPattern.test(String(meta.rawTargetInput || '')) || unitPattern.test(String(meta.rawBaseInput || ''))) {
+                                return true;
+                            }
+                            if (meta.logs && typeof meta.logs === 'object') {
+                                for (const val of Object.values(meta.logs)) {
+                                    if (unitPattern.test(String(val || ''))) return true;
+                                }
+                            }
+                        }
+                    } catch (e) {}
+                }
+            }
+            return false;
+        }
+
         function toggleUnitDisplayMode() {
-            unitDisplayMode = unitDisplayMode === 'auto' ? 'raw' : 'auto';
+            if (unitDisplayMode === 'auto') {
+                if (hasUnitInActiveValues()) {
+                    const isKanji = scriptMode === 'kanji';
+                    showToast(
+                        isKanji
+                            ? 'アルファベット単位がついている状態で通常数値には切り替えられません'
+                            : 'アルファベットたんいが ついている じょうたいで つうじょうすうちには きりかえられません',
+                        'error'
+                    );
+                    return;
+                }
+                unitDisplayMode = 'raw';
+            } else {
+                unitDisplayMode = 'auto';
+            }
             applyScriptMode();
         }
 
@@ -1117,6 +1170,13 @@
                     const nextPos = Math.min(pos, converted.length);
                     try { el.setSelectionRange(nextPos, nextPos); } catch (e) {}
                 }
+            }
+
+            // 単位（アルファベット）が入力されたら自動で Sx/Sp モードへ切り替える
+            if (/[a-zA-Z]/.test(el.value) && unitDisplayMode !== 'auto') {
+                unitDisplayMode = 'auto';
+                const unitBtn = document.getElementById('unitModeToggleBtn');
+                if (unitBtn) unitBtn.textContent = t('unitBtnAuto');
             }
         }
 
