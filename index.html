@@ -108,7 +108,7 @@
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #060913; }
         ::-webkit-scrollbar-thumb { background: #ffffff; border-radius: 2px; }
-        input[inputmode="decimal"] {
+        input.ime-halfwidth {
             ime-mode: disabled;
         }
         input.ime-fullwidth {
@@ -197,16 +197,16 @@
                         <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                             <div>
                                 <label for="targetAmountInput" class="block text-xs font-bold text-amber-300 mb-1.5"><span data-i18n="labelTargetAmount">◆ もくひょうすう</span> <span class="text-rose-400">*</span></label>
-                                <input type="text" id="targetAmountInput" required inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="れい: 5000 / 1.5Sx"
+                                <input type="text" id="targetAmountInput" required inputmode="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="れい: 5000 / 1.5Sx"
                                     onfocus="activateHalfWidthInput(this)" oninput="enforceGameNumericInput(this, event); calculateQuota();" oncompositionend="enforceGameNumericInput(this); calculateQuota();"
-                                    class="w-full px-3 sm:px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-base sm:text-sm font-bold focus:outline-none focus:border-amber-400 transition-colors">
+                                    class="ime-halfwidth w-full px-3 sm:px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-base sm:text-sm font-bold focus:outline-none focus:border-amber-400 transition-colors">
                             </div>
                             <div>
                                 <label for="currentAmountInput" class="block text-xs font-bold text-amber-300 mb-1.5"><span data-i18n="labelCurrentAmount">◆ いまの しょじすう</span> <span class="text-rose-400">*</span></label>
-                                <input type="text" id="currentAmountInput" required inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="れい: 1200 / 500Qi"
+                                <input type="text" id="currentAmountInput" required inputmode="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="れい: 1200 / 500Qi"
                                     onfocus="activateHalfWidthInput(this)" oninput="enforceGameNumericInput(this, event); calculateQuota();" oncompositionend="enforceGameNumericInput(this); calculateQuota();"
                                     onkeydown="if(event.key==='Enter' && !event.isComposing){ event.preventDefault(); openCalendarModal('start'); }"
-                                    class="w-full px-3 sm:px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-base sm:text-sm font-bold focus:outline-none focus:border-amber-400 transition-colors">
+                                    class="ime-halfwidth w-full px-3 sm:px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-base sm:text-sm font-bold focus:outline-none focus:border-amber-400 transition-colors">
                             </div>
                         </div>
                         <p data-i18n="unitInputHint" class="text-[11px] text-cyan-300 -mt-2 leading-relaxed">
@@ -489,13 +489,13 @@
                         <span id="detailTargetText" class="text-sm sm:text-xl font-bold text-amber-300 break-all">0</span>
                     </div>
                     <div id="detailTargetEditRow" class="hidden flex items-center space-x-1">
-                        <input type="text" id="detailTargetInput" inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
+                        <input type="text" id="detailTargetInput" inputmode="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
                             onfocus="activateHalfWidthInput(this)"
                             oninput="enforceGameNumericInput(this, event);"
                             oncompositionend="enforceGameNumericInput(this);"
                             onblur="handleDetailFieldBlur('target', event)"
                             onkeydown="if(event.key==='Enter'){ event.preventDefault(); toggleDetailFieldEdit('target', false, true); } else if(event.key==='Escape'){ event.preventDefault(); cancelDetailFieldEdit('target'); }"
-                            class="w-full min-w-0 px-1.5 py-1 rounded-xs border border-amber-400 bg-black text-center text-base font-bold text-amber-300 focus:outline-none">
+                            class="ime-halfwidth w-full min-w-0 px-1.5 py-1 rounded-xs border border-amber-400 bg-black text-center text-base font-bold text-amber-300 focus:outline-none">
                         <button type="button" data-confirm-btn="target" onmousedown="event.preventDefault()" onclick="toggleDetailFieldEdit('target', false, true)"
                             class="px-2 py-1.5 rounded-xs bg-amber-400 text-black font-bold text-xs shrink-0">
                             <i class="fa-solid fa-check"></i>
@@ -515,13 +515,13 @@
                         <span id="detailBaseText" class="text-sm sm:text-xl font-bold text-white break-all">0</span>
                     </div>
                     <div id="detailBaseEditRow" class="hidden flex items-center space-x-1">
-                        <input type="text" id="detailBaseAmountInput" inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
+                        <input type="text" id="detailBaseAmountInput" inputmode="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
                             onfocus="activateHalfWidthInput(this)"
                             oninput="enforceGameNumericInput(this, event);"
                             oncompositionend="enforceGameNumericInput(this);"
                             onblur="handleDetailFieldBlur('base', event)"
                             onkeydown="if(event.key==='Enter'){ event.preventDefault(); toggleDetailFieldEdit('base', false, true); } else if(event.key==='Escape'){ event.preventDefault(); cancelDetailFieldEdit('base'); }"
-                            class="w-full min-w-0 px-1.5 py-1 rounded-xs border border-amber-400 bg-black text-center text-base font-bold text-white focus:outline-none">
+                            class="ime-halfwidth w-full min-w-0 px-1.5 py-1 rounded-xs border border-amber-400 bg-black text-center text-base font-bold text-white focus:outline-none">
                         <button type="button" data-confirm-btn="base" onmousedown="event.preventDefault()" onclick="toggleDetailFieldEdit('base', false, true)"
                             class="px-2 py-1.5 rounded-xs bg-amber-400 text-black font-bold text-xs shrink-0">
                             <i class="fa-solid fa-check"></i>
@@ -664,69 +664,6 @@
                 <button type="button" data-i18n="clearBtn" onclick="clearCalendarSelection()" class="px-3.5 py-2 bg-black hover:bg-rose-700 text-slate-300 hover:text-white border border-white/50 rounded-md font-bold transition-colors tap-bounce">
                     クリア
                 </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 総所持数から増加分を自動計算モーダル -->
-    <div id="forgotCountModal" onclick="if(event.target===this) closeForgotCountModal()" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-4">
-        <div class="rpg-window max-w-md w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b-2 border-white/30 pb-2.5 mb-4">
-                <div class="flex items-center space-x-2 min-w-0">
-                    <span class="rpg-cursor text-cyan-300 shrink-0">▶</span>
-                    <h3 data-i18n="forgotModalTitle" class="text-sm sm:text-lg font-bold text-white truncate">総所持数から増加分を自動計算</h3>
-                </div>
-                <button type="button" data-i18n="closeBtn" onclick="closeForgotCountModal()" class="text-xs font-bold text-slate-300 hover:text-amber-300 px-2.5 py-1.5 border border-white/50 rounded-md shrink-0 ml-2">
-                    閉じる
-                </button>
-            </div>
-
-            <div class="space-y-4 text-xs">
-                <p data-i18n="forgotModalDesc" class="text-slate-200 leading-relaxed">
-                    ツムツムのコインや単位が大きいゲームなど、1回ごとの獲得数を足し算しなくても、ゲーム画面の「現在の総所持数」を入れるだけで増加分を自動計算して記録します。
-                </p>
-
-                <div class="bg-black border border-white/40 rounded-md p-3 flex items-center justify-between">
-                    <span data-i18n="forgotPrevTotalLabel" class="text-slate-300">前回までの総所持数:</span>
-                    <strong id="forgotRecordedTotalText" class="text-sm text-emerald-300">0</strong>
-                </div>
-
-                <div>
-                    <label for="forgotActualTotalInput" class="block font-bold text-amber-300 mb-1.5">
-                        <span data-i18n="forgotNewTotalLabel">◆ プレイ後の「現在の総所持数」</span> <span class="text-rose-400">*</span>
-                    </label>
-                    <input type="text" id="forgotActualTotalInput" inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: 1250000 / 1.8Sx"
-                        onfocus="activateHalfWidthInput(this)" oninput="enforceGameNumericInput(this, event); updateForgotCountPreview();" oncompositionend="enforceGameNumericInput(this); updateForgotCountPreview();"
-                        class="w-full px-3.5 py-2.5 rounded-md border-2 border-cyan-400 bg-black text-white text-base sm:text-sm font-bold focus:outline-none focus:border-amber-400">
-                </div>
-
-                <div>
-                    <label for="forgotTargetModeSelect" data-i18n="forgotModeLabel" class="block font-bold text-amber-300 mb-1.5">
-                        ◆ どこに記録しますか？
-                    </label>
-                    <select id="forgotTargetModeSelect" onchange="updateForgotCountPreview()"
-                        class="w-full px-3 py-2.5 rounded-md border-2 border-white bg-black text-white text-sm font-bold focus:outline-none focus:border-amber-400">
-                    </select>
-                </div>
-
-                <div class="rpg-window-gold p-3.5 text-center space-y-1">
-                    <span data-i18n="forgotDiffPreviewLabel" class="block text-amber-200">自動計算された増加分（獲得数）</span>
-                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-300 break-all">
-                        +<span id="forgotDiffAmountText">0</span> <span data-i18n="unitPiece" class="text-xs text-white">個</span>
-                    </div>
-                    <p id="forgotSplitNoteText" class="text-[11px] text-slate-300 leading-relaxed"></p>
-                </div>
-
-                <div class="flex space-x-2 pt-1">
-                    <button type="button" id="applyForgotCountBtn" data-i18n="forgotApplyBtn" onclick="applyForgotCountResult()"
-                        class="flex-1 py-2.5 px-3 sm:px-4 bg-cyan-400 hover:bg-cyan-300 text-black font-bold text-xs sm:text-sm rounded-md transition-colors tap-bounce">
-                        この内容で自動入力する
-                    </button>
-                    <button type="button" data-i18n="cancelBtn" onclick="closeForgotCountModal()"
-                        class="px-3.5 py-2.5 bg-black hover:bg-rose-700 text-white border border-white font-bold text-xs sm:text-sm rounded-md transition-colors tap-bounce shrink-0">
-                        やめる
-                    </button>
-                </div>
             </div>
         </div>
     </div>
@@ -967,15 +904,6 @@
                 modeTotalDesc: 'ぜんじつの しょじすうから じどうけいさん',
                 detailModeSwitchLabel: 'きろくモード:',
                 totalInputPlaceholder: 'そうしょじすう',
-                forgotCountBtn: 'そうしょじすうから ぞうかぶんを じどうけいさん',
-                forgotModalTitle: 'そうしょじすうから ぞうかぶんを じどうけいさん',
-                forgotModalDesc: 'ツムツムのコインや たんいが おおきいゲームなど、1かいごとの かくとくすうを たしざんしなくても、ゲームがめんの「いまの そうしょじすう」を いれるだけで ぞうかぶんを じどうけいさんして きろくします。',
-                forgotPrevTotalLabel: 'ぜんかいまでの そうしょじすう:',
-                forgotNewTotalLabel: '◆ プレイごの「いまの そうしょじすう」',
-                forgotModeLabel: '◆ どこに きろくしますか？',
-                forgotDiffPreviewLabel: 'じどうけいさんされた ぞうかぶん（かせいだすう）',
-                forgotApplyBtn: 'この ないようで きろくする',
-                forgotQuickBtn: 'しょじすう計算',
                 deleteModalTitle: 'きろくを けす',
                 deleteModalConfirm: 'の きろくを けして よろしいですか？',
                 deleteModalWarn: '※けした きろくは もとには もどりません。',
@@ -1065,15 +993,6 @@
                 modeTotalDesc: '前日の所持数から自動計算',
                 detailModeSwitchLabel: '記録モード:',
                 totalInputPlaceholder: '総所持数',
-                forgotCountBtn: '総所持数から増加分を自動計算',
-                forgotModalTitle: '総所持数から増加分を自動計算',
-                forgotModalDesc: 'ツムツムのコインや単位が大きいゲームなど、1回ごとの獲得数を足し算しなくても、ゲーム画面の「現在の総所持数」を入れるだけで増加分を自動計算して記録します。',
-                forgotPrevTotalLabel: '前回までの総所持数:',
-                forgotNewTotalLabel: '◆ プレイ後の「現在の総所持数」',
-                forgotModeLabel: '◆ どこに記録しますか？',
-                forgotDiffPreviewLabel: '自動計算された増加分（稼いだ数）',
-                forgotApplyBtn: 'この内容で記録する',
-                forgotQuickBtn: '所持数計算',
                 deleteModalTitle: '記録を削除',
                 deleteModalConfirm: 'の記録を削除してよろしいですか？',
                 deleteModalWarn: '※削除した記録は元には戻りません。',
@@ -1171,7 +1090,7 @@
 
         function activateHalfWidthInput(el) {
             if (!el) return;
-            el.setAttribute('inputmode', 'decimal');
+            el.setAttribute('inputmode', 'text');
             el.setAttribute('lang', 'en');
             el.style.imeMode = 'disabled';
             enforceGameNumericInput(el);
@@ -1682,13 +1601,13 @@
                                     ${recordMode === 'total' ? (isKanji ? '総所持' : 'そうしょじ') : '+'}
                                 </span>
                                 <input type="text" data-date="${dStr}" value="${escapeHtml(val)}"
-                                    inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
+                                    inputmode="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
                                     placeholder="${recordMode === 'total' ? t('totalInputPlaceholder') : t('inputPlaceholder')}"
                                     onfocus="activateHalfWidthInput(this)"
                                     oninput="enforceGameNumericInput(this, event); onDetailInputChanged();"
                                     oncompositionend="enforceGameNumericInput(this); onDetailInputChanged();"
                                     onkeydown="if(event.key==='Enter'){ event.preventDefault(); confirmDayInput('${dStr}'); }"
-                                    class="detail-day-input flex-1 sm:flex-initial w-full sm:w-32 min-w-0 px-2.5 sm:px-3 py-2 rounded-md border-2 border-white/50 bg-black text-slate-400 text-right text-base sm:text-sm font-bold placeholder:font-normal placeholder:text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400 transition-colors">
+                                    class="ime-halfwidth detail-day-input flex-1 sm:flex-initial w-full sm:w-32 min-w-0 px-2.5 sm:px-3 py-2 rounded-md border-2 border-white/50 bg-black text-slate-400 text-right text-base sm:text-sm font-bold placeholder:font-normal placeholder:text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400 transition-colors">
                             </div>
                             <div class="flex items-center space-x-1.5 shrink-0">
                                 <button type="button" id="confirm-btn-${dStr}" onclick="confirmDayInput('${dStr}')"
@@ -1696,13 +1615,8 @@
                                     title="${isKanji ? 'この日の記録を確定して保存' : 'このひの きろくを かくていして ほぞん'}">
                                     <i class="fa-solid fa-check"></i>
                                 </button>
-                                <button type="button" onclick="openForgotCountModal('${dStr}')"
-                                    class="px-2 py-2 rounded-md bg-cyan-950 hover:bg-cyan-400 text-cyan-200 hover:text-black border border-cyan-400/80 text-[11px] font-bold transition-colors tap-bounce whitespace-nowrap"
-                                    title="${isKanji ? 'この日の総所持数から逆算' : 'このひの そうしょじすうから ぎゃくさん'}">
-                                    ${t('forgotQuickBtn')}
-                                </button>
                                 <button type="button" id="clear-btn-${dStr}" onclick="clearDayInput('${dStr}')"
-                                    class="opacity-0 pointer-events-none px-2 py-2 rounded-md bg-black hover:bg-rose-700 text-white border border-white text-[11px] sm:text-xs font-bold transition-all flex items-center tap-bounce whitespace-nowrap">
+                                    class="opacity-0 pointer-events-none px-2.5 py-2 rounded-md bg-black hover:bg-rose-700 text-white border border-white text-[11px] sm:text-xs font-bold transition-all flex items-center tap-bounce whitespace-nowrap">
                                     <span>${t('resetDayBtn')}</span>
                                 </button>
                             </div>
@@ -1750,143 +1664,6 @@
         function clearDayInput(dateStr) {
             const input = document.querySelector(`.detail-day-input[data-date="${dateStr}"]`);
             if (input) { input.value = ''; onDetailInputChanged(); saveDetailLogsToLocal(true); }
-        }
-
-        function openForgotCountModal(targetDateStr = '') {
-            if (activeDetailRowIndex === null) return;
-            const modal = document.getElementById('forgotCountModal');
-            const selectEl = document.getElementById('forgotTargetModeSelect');
-            const recordedEl = document.getElementById('forgotRecordedTotalText');
-            const actualInput = document.getElementById('forgotActualTotalInput');
-            const isKanji = scriptMode === 'kanji';
-
-            const stats = recalculateDetailFromInputs();
-            if (!stats) return;
-            recordedEl.textContent = `${formatGameNumber(stats.totalCurrent)} ${t('unitPiece')}`;
-
-            const allDates = buildDateRangeArray(stats.startDate, stats.endDate);
-            const todayStr = formatDateForInput(new Date());
-            let optionsHtml = '';
-
-            allDates.forEach((dStr, idx) => {
-                const fDate = formatJapaneseDate(dStr);
-                const todayTag = dStr === todayStr ? (isKanji ? '（今日）' : '（きょう）') : '';
-                optionsHtml += `<option value="${dStr}">Day ${idx + 1}: ${fDate}${todayTag} ${isKanji ? 'の増加分に加算' : 'の ぞうかぶんに かさん'}</option>`;
-            });
-            optionsHtml += `<option value="split_unlogged">${isKanji ? '今日までの未入力日に均等割りして記録' : 'きょうまでの みにゅうりょくびに きんとうわりで きろく'}</option>`;
-
-            selectEl.innerHTML = optionsHtml;
-            if (targetDateStr && allDates.includes(targetDateStr)) selectEl.value = targetDateStr;
-            else if (allDates.includes(todayStr)) selectEl.value = todayStr;
-            else if (allDates.length > 0) selectEl.value = allDates[allDates.length - 1];
-            else selectEl.value = 'split_unlogged';
-
-            updateForgotCountPreview();
-            modal.classList.remove('hidden');
-            setTimeout(() => actualInput.focus(), 50);
-        }
-
-        function closeForgotCountModal() { document.getElementById('forgotCountModal').classList.add('hidden'); }
-
-        function updateForgotCountPreview() {
-            const stats = recalculateDetailFromInputs();
-            if (!stats) return;
-            const actualVal = parseGameNumber(document.getElementById('forgotActualTotalInput').value);
-            const modeVal = document.getElementById('forgotTargetModeSelect').value;
-            const diffEl = document.getElementById('forgotDiffAmountText');
-            const noteEl = document.getElementById('forgotSplitNoteText');
-            const isKanji = scriptMode === 'kanji';
-            const uPiece = t('unitPiece');
-
-            const diff = Math.max(0, actualVal - stats.totalCurrent);
-            diffEl.textContent = formatGameNumber(diff);
-
-            if (actualVal > 0 && actualVal < stats.totalCurrent) {
-                noteEl.textContent = isKanji
-                    ? '※ 入力された総所持数が現在の記録合計より少ないため、増加分は 0 になります。'
-                    : '※ にゅうりょくされた そうしょじすうが いまの ごうけいより すくないため、ぞうかぶんは 0 になります。';
-                return;
-            }
-
-            if (modeVal === 'split_unlogged') {
-                const todayStr = formatDateForInput(new Date());
-                const unloggedDates = [];
-                document.querySelectorAll('.detail-day-input').forEach(inp => {
-                    const d = inp.getAttribute('data-date');
-                    if (inp.value.trim() === '' && d <= todayStr) unloggedDates.push(d);
-                });
-                if (unloggedDates.length > 0) {
-                    const perDay = diff > 0 ? Math.ceil(diff / unloggedDates.length) : 0;
-                    noteEl.textContent = isKanji
-                        ? `未入力の ${unloggedDates.length}日分に、1日あたり約 ${formatGameNumber(perDay)} ${uPiece}ずつ自動配分します。`
-                        : `みにゅうりょくの ${unloggedDates.length}にちぶんに、1にちあたりやく ${formatGameNumber(perDay)} ${uPiece}ずつ じどうはいぶんします。`;
-                } else {
-                    noteEl.textContent = isKanji ? '今日までに未入力の日がないため、最終日または今日の欄に加算します。' : 'きょうまでに みにゅうりょくの ひがないため、きょうの らんに かさんします。';
-                }
-            } else {
-                const targetInp = document.querySelector(`.detail-day-input[data-date="${modeVal}"]`);
-                const existing = targetInp && targetInp.value.trim() !== '' ? parseGameNumber(targetInp.value) : 0;
-                const combined = existing + diff;
-                noteEl.textContent = existing > 0
-                    ? (isKanji ? `${formatJapaneseDate(modeVal)} の既存記録 (${formatGameNumber(existing)}) に +${formatGameNumber(diff)} を合算して ${formatGameNumber(combined)} ${uPiece}にします。`
-                               : `${formatJapaneseDate(modeVal)} の きろく (${formatGameNumber(existing)}) に +${formatGameNumber(diff)} を たして ${formatGameNumber(combined)} ${uPiece}にします。`)
-                    : (isKanji ? `${formatJapaneseDate(modeVal)} の獲得数として ${formatGameNumber(diff)} ${uPiece}を入力します。`
-                               : `${formatJapaneseDate(modeVal)} の かくとくすうとして ${formatGameNumber(diff)} ${uPiece}を にゅうりょくします。`);
-            }
-        }
-
-        function applyForgotCountResult() {
-            const stats = recalculateDetailFromInputs();
-            if (!stats) return;
-            const actualVal = parseGameNumber(document.getElementById('forgotActualTotalInput').value);
-            const modeVal = document.getElementById('forgotTargetModeSelect').value;
-            const diff = Math.max(0, actualVal - stats.totalCurrent);
-            const isKanji = scriptMode === 'kanji';
-            const recordMode = document.getElementById('detailRecordModeInput') ? document.getElementById('detailRecordModeInput').value : 'daily';
-
-            if (actualVal <= 0 || diff === 0) {
-                showToast(isKanji ? '増加分が0のため入力をスキップしました' : 'ぞうかぶんが 0 のため スキップしました', 'info');
-                closeForgotCountModal();
-                return;
-            }
-
-            if (recordMode === 'total') {
-                const targetInp = document.querySelector(`.detail-day-input[data-date="${modeVal}"]`) || document.querySelector('.detail-day-input');
-                if (targetInp) targetInp.value = formatGameNumber(actualVal);
-            } else if (modeVal === 'split_unlogged') {
-                const todayStr = formatDateForInput(new Date());
-                const unloggedInputs = Array.from(document.querySelectorAll('.detail-day-input')).filter(inp => {
-                    const d = inp.getAttribute('data-date');
-                    return inp.value.trim() === '' && d <= todayStr;
-                });
-                if (unloggedInputs.length > 0) {
-                    const baseEach = Math.floor(diff / unloggedInputs.length);
-                    let remainder = diff % unloggedInputs.length;
-                    unloggedInputs.forEach(inp => {
-                        const add = baseEach + (remainder > 0 ? 1 : 0);
-                        if (remainder > 0) remainder--;
-                        inp.value = formatGameNumber(add);
-                    });
-                } else {
-                    const allInputs = Array.from(document.querySelectorAll('.detail-day-input'));
-                    const fallbackInp = allInputs[allInputs.length - 1];
-                    if (fallbackInp) {
-                        const prev = fallbackInp.value.trim() !== '' ? parseGameNumber(fallbackInp.value) : 0;
-                        fallbackInp.value = formatGameNumber(prev + diff);
-                    }
-                }
-            } else {
-                const targetInp = document.querySelector(`.detail-day-input[data-date="${modeVal}"]`) || document.querySelector('.detail-day-input');
-                if (targetInp) {
-                    const prev = targetInp.value.trim() !== '' ? parseGameNumber(targetInp.value) : 0;
-                    targetInp.value = formatGameNumber(prev + diff);
-                }
-            }
-
-            closeForgotCountModal();
-            onDetailInputChanged();
-            saveDetailLogsToLocal(true);
-            showToast(isKanji ? `総所持数から逆算して +${formatGameNumber(diff)} ${t('unitPiece')}を記録しました！` : `そうしょじすうから ぎゃくさんして +${formatGameNumber(diff)} ${t('unitPiece')}を きろくしました！`, 'success');
         }
 
         function recalculateDetailFromInputs() {
@@ -1987,6 +1764,8 @@
             let runningCollected = baseAmount;
             let latestRemainingDays = totalDays;
             let latestRemainingGoal = remaining;
+            // 「総所持数から逆算」モード用：直前の日（Day 1なら最初の所持数）が確定しているか追跡
+            let hasPrevDayBaseline = true;
 
             dayInputs.forEach((input, idx) => {
                 const d = input.getAttribute('data-date');
@@ -1999,6 +1778,7 @@
                 if (numericLogs[d] !== undefined) {
                     const gained = numericLogs[d];
                     runningCollected += gained;
+                    hasPrevDayBaseline = true;
                     const neededAfterToday = Math.max(0, target - runningCollected);
                     const nextDailyAvg = daysLeftAfterToday > 0 ? (neededAfterToday === 0 ? 0 : Math.ceil(neededAfterToday / daysLeftAfterToday)) : neededAfterToday;
 
@@ -2033,15 +1813,23 @@
                     if (neededBeforeToday === 0) {
                         paceEl.innerHTML = isKanji ? `<span class="text-emerald-300 font-bold">★ 達成済み</span>` : `<span class="text-emerald-300 font-bold">★ たっせいずみ</span>`;
                     } else if (recordMode === 'total') {
-                        const targetTotalForThisDay = runningCollected + quotaForThisDay;
-                        paceEl.innerHTML = isKanji
-                            ? `この日の目安総所持数: <strong class="text-cyan-300">${formatGameNumber(targetTotalForThisDay)}</strong> ${uPiece} <span class="text-slate-400">(+${formatGameNumber(quotaForThisDay)})</span>`
-                            : `このひの めやすそうしょじすう: <strong class="text-cyan-300">${formatGameNumber(targetTotalForThisDay)}</strong> ${uPiece} <span class="text-slate-400">(+${formatGameNumber(quotaForThisDay)})</span>`;
+                        if (hasPrevDayBaseline) {
+                            const targetTotalForThisDay = runningCollected + quotaForThisDay;
+                            paceEl.innerHTML = isKanji
+                                ? `この日の目安総所持数: <strong class="text-cyan-300">${formatGameNumber(targetTotalForThisDay)}</strong> ${uPiece} <span class="text-slate-400">(+${formatGameNumber(quotaForThisDay)})</span>`
+                                : `このひの めやすそうしょじすう: <strong class="text-cyan-300">${formatGameNumber(targetTotalForThisDay)}</strong> ${uPiece} <span class="text-slate-400">(+${formatGameNumber(quotaForThisDay)})</span>`;
+                        } else {
+                            paceEl.innerHTML = isKanji
+                                ? `<span class="text-slate-400">※ 前日の総所持数が未入力のため目安は非表示</span>`
+                                : `<span class="text-slate-400">※ まえのひの そうしょじすうが みにゅうりょくのため ひひょうじ</span>`;
+                        }
                     } else {
                         paceEl.innerHTML = isKanji
                             ? `この日の目安: <strong class="text-amber-200">${formatGameNumber(quotaForThisDay)}</strong> ${uPerDay}`
                             : `このひの めやす: <strong class="text-amber-200">${formatGameNumber(quotaForThisDay)}</strong> ${uPerDay}`;
                     }
+                    // この日が未入力なので、翌日以降は前日の基準値が未確定になる
+                    hasPrevDayBaseline = false;
                 }
             });
 
