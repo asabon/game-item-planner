@@ -121,8 +121,9 @@
     <!-- アプリ風トップバー（RPGステータスヘッダー：スマホ2段・PC1段レスポンシブ） -->
     <header class="bg-[#060913] text-white border-b-4 border-double border-white sticky top-0 z-20 shadow-lg">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <!-- 上段（タイトル部分） -->
             <div class="flex items-center space-x-2.5 min-w-0">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black border-2 border-amber-400 p-1.5 flex items-center justify-center shrink-0 shadow-md">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-black border-2 border-amber-400 p-1 sm:p-1.5 flex items-center justify-center shrink-0 shadow-md">
                     <svg viewBox="0 0 36 36" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M5 26L8 11L15 17L18 8L21 17L28 11L31 26H5Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
                         <rect x="6" y="28" width="24" height="3" fill="#FFFFFF"/>
@@ -130,24 +131,31 @@
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center space-x-1.5 sm:space-x-2">
-                        <span class="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold bg-amber-400 text-black rounded-xs shrink-0">
+                        <span class="px-1.5 py-0.5 text-[10px] sm:text-[11px] font-bold bg-amber-400 text-black rounded-xs shrink-0 leading-none">
                             QUEST LOG
                         </span>
-                        <h1 data-i18n="appTitle" class="text-sm sm:text-xl font-bold tracking-wider text-white truncate">アイテムしゅうしゅう すすみぐあい</h1>
+                        <h1 data-i18n="appTitle" class="text-sm sm:text-xl font-bold tracking-wide sm:tracking-wider text-white truncate">アイテム収集 進捗管理</h1>
                     </div>
-                    <p data-i18n="appSubtitle" class="text-[11px] text-slate-300 hidden sm:block truncate">▶ 1にちの もくひょうすうを けいさんして ブラウザに きろくします</p>
+                    <p data-i18n="appSubtitle" class="text-[11px] text-slate-300 hidden sm:block truncate">▶ 1日の目標数を計算してブラウザに記録します</p>
                 </div>
             </div>
-            <div class="flex items-center justify-end space-x-1.5 sm:space-x-2 shrink-0">
-                <button type="button" id="unitModeToggleBtn" onclick="toggleUnitDisplayMode()" class="px-2 sm:px-2.5 py-1.5 rounded-md bg-black text-cyan-300 hover:bg-cyan-400 hover:text-black border-2 border-cyan-400 transition-colors tap-bounce text-[11px] sm:text-xs font-bold whitespace-nowrap" title="K / M / B / T / Qa / Qi / Sx / Sp などの単位表示をきりかえる">
+
+            <!-- 下段（操作ボタン・ステータス群：スマホでは横幅いっぱいに均等配置） -->
+            <div class="grid grid-cols-3 sm:flex sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
+                <button type="button" id="unitModeToggleBtn" onclick="toggleUnitDisplayMode()"
+                    class="w-full sm:w-auto px-1.5 sm:px-2.5 py-1.5 rounded-md bg-black text-cyan-300 hover:bg-cyan-400 hover:text-black border-2 border-cyan-400 transition-colors tap-bounce text-[10px] sm:text-xs font-bold text-center truncate"
+                    title="K / M / B / T / Qa / Qi / Sx / Sp などの単位表示をきりかえる">
                     単位: 通常数値
                 </button>
-                <button type="button" id="scriptToggleBtn" onclick="toggleScriptMode()" class="px-2 sm:px-2.5 py-1.5 rounded-md bg-black text-amber-300 hover:bg-amber-400 hover:text-black border-2 border-amber-400 transition-colors tap-bounce text-[11px] sm:text-xs font-bold whitespace-nowrap" title="ひらがな / 漢字を きりかえる">
-                    漢字にする
+                <button type="button" id="scriptToggleBtn" onclick="toggleScriptMode()"
+                    class="w-full sm:w-auto px-1.5 sm:px-2.5 py-1.5 rounded-md bg-black text-amber-300 hover:bg-amber-400 hover:text-black border-2 border-amber-400 transition-colors tap-bounce text-[10px] sm:text-xs font-bold text-center truncate"
+                    title="ひらがな / 漢字を きりかえる">
+                    ひらがなにする
                 </button>
-                <span id="connectionStatus" class="inline-flex items-center px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-black text-emerald-300 border-2 border-white whitespace-nowrap">
-                    <span id="syncDot" class="w-2 h-2 mr-1.5 bg-emerald-400 rounded-none animate-pulse shrink-0"></span>
-                    <span id="syncStatusText">ローカル保存 ON</span>
+                <span id="connectionStatus"
+                    class="w-full sm:w-auto inline-flex items-center justify-center px-1.5 sm:px-2.5 py-1.5 rounded-md text-[10px] sm:text-xs font-bold bg-black text-emerald-300 border-2 border-white truncate">
+                    <span id="syncDot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 mr-1 sm:mr-1.5 bg-emerald-400 rounded-none animate-pulse shrink-0"></span>
+                    <span id="syncStatusText" class="truncate">ローカル保存 ON</span>
                 </span>
             </div>
         </div>
@@ -829,7 +837,8 @@
             'Dc', 'Ud', 'Dd', 'Td', 'Qad', 'Qid', 'Sxd', 'Spd', 'Ocd', 'Nod',
             'Vg', 'Uvg', 'Dvg', 'Tvg', 'Qavg', 'Qivg', 'Sxvg', 'Spvg', 'Ocvg', 'Novg', 'Tg'
         ];
-        let unitDisplayMode = localStorage.getItem('rpgQuotaUnitMode') || 'raw';
+        // 初期表示は常に通常数値（raw）から開始する
+        let unitDisplayMode = 'raw';
 
         function parseGameNumber(raw) {
             if (raw === null || raw === undefined) return 0;
@@ -1150,7 +1159,6 @@
 
         function toggleUnitDisplayMode() {
             unitDisplayMode = unitDisplayMode === 'auto' ? 'raw' : 'auto';
-            localStorage.setItem('rpgQuotaUnitMode', unitDisplayMode);
             applyScriptMode();
         }
 
