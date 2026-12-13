@@ -116,37 +116,37 @@
         }
     </style>
 </head>
-<body class="dark bg-[#03050a] text-white min-h-screen flex flex-col selection:bg-amber-400 selection:text-black tracking-wide">
+<body class="dark bg-[#03050a] text-white min-h-screen flex flex-col selection:bg-amber-400 selection:text-black tracking-wide overflow-x-hidden">
 
-    <!-- アプリ風トップバー（RPGステータスヘッダー） -->
+    <!-- アプリ風トップバー（RPGステータスヘッダー：スマホ2段・PC1段レスポンシブ） -->
     <header class="bg-[#060913] text-white border-b-4 border-double border-white sticky top-0 z-20 shadow-lg">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-lg bg-black border-2 border-amber-400 p-1.5 flex items-center justify-center shrink-0 shadow-md">
-                    <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-0 sm:h-16 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-black border-2 border-amber-400 p-1.5 flex items-center justify-center shrink-0 shadow-md">
+                    <svg viewBox="0 0 36 36" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M5 26L8 11L15 17L18 8L21 17L28 11L31 26H5Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
                         <rect x="6" y="28" width="24" height="3" fill="#FFFFFF"/>
                     </svg>
                 </div>
-                <div>
-                    <div class="flex items-center space-x-2">
-                        <span class="px-2 py-0.5 text-[11px] font-bold bg-amber-400 text-black rounded-xs">
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center space-x-1.5 sm:space-x-2">
+                        <span class="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold bg-amber-400 text-black rounded-xs shrink-0">
                             QUEST LOG
                         </span>
-                        <h1 data-i18n="appTitle" class="text-base sm:text-xl font-bold tracking-wider text-white">アイテムしゅうしゅう すすみぐあい</h1>
+                        <h1 data-i18n="appTitle" class="text-sm sm:text-xl font-bold tracking-wider text-white truncate">アイテムしゅうしゅう すすみぐあい</h1>
                     </div>
-                    <p data-i18n="appSubtitle" class="text-[11px] text-slate-300 hidden sm:block">▶ 1にちの もくひょうすうを けいさんして ブラウザに きろくします</p>
+                    <p data-i18n="appSubtitle" class="text-[11px] text-slate-300 hidden sm:block truncate">▶ 1にちの もくひょうすうを けいさんして ブラウザに きろくします</p>
                 </div>
             </div>
-            <div class="flex items-center space-x-2">
-                <button type="button" id="unitModeToggleBtn" onclick="toggleUnitDisplayMode()" class="px-2.5 py-1.5 rounded-md bg-black text-cyan-300 hover:bg-cyan-400 hover:text-black border-2 border-cyan-400 transition-colors tap-bounce text-xs font-bold" title="K / M / B / T / Qa / Qi / Sx / Sp などの単位表示をきりかえる">
+            <div class="flex items-center justify-end space-x-1.5 sm:space-x-2 shrink-0">
+                <button type="button" id="unitModeToggleBtn" onclick="toggleUnitDisplayMode()" class="px-2 sm:px-2.5 py-1.5 rounded-md bg-black text-cyan-300 hover:bg-cyan-400 hover:text-black border-2 border-cyan-400 transition-colors tap-bounce text-[11px] sm:text-xs font-bold whitespace-nowrap" title="K / M / B / T / Qa / Qi / Sx / Sp などの単位表示をきりかえる">
                     単位: 通常数値
                 </button>
-                <button type="button" id="scriptToggleBtn" onclick="toggleScriptMode()" class="px-2.5 py-1.5 rounded-md bg-black text-amber-300 hover:bg-amber-400 hover:text-black border-2 border-amber-400 transition-colors tap-bounce text-xs font-bold" title="ひらがな / 漢字を きりかえる">
+                <button type="button" id="scriptToggleBtn" onclick="toggleScriptMode()" class="px-2 sm:px-2.5 py-1.5 rounded-md bg-black text-amber-300 hover:bg-amber-400 hover:text-black border-2 border-amber-400 transition-colors tap-bounce text-[11px] sm:text-xs font-bold whitespace-nowrap" title="ひらがな / 漢字を きりかえる">
                     漢字にする
                 </button>
-                <span id="connectionStatus" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-black text-emerald-300 border-2 border-white">
-                    <span id="syncDot" class="w-2 h-2 mr-1.5 bg-emerald-400 rounded-none animate-pulse"></span>
+                <span id="connectionStatus" class="inline-flex items-center px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold bg-black text-emerald-300 border-2 border-white whitespace-nowrap">
+                    <span id="syncDot" class="w-2 h-2 mr-1.5 bg-emerald-400 rounded-none animate-pulse shrink-0"></span>
                     <span id="syncStatusText">ローカル保存 ON</span>
                 </span>
             </div>
@@ -154,17 +154,17 @@
     </header>
 
     <!-- 通知メッセージボックス -->
-    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col space-y-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <div id="toastContainer" class="fixed bottom-4 right-0 sm:right-4 z-50 flex flex-col space-y-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
 
     <!-- メインコンテンツ（一覧・計算ホーム画面） -->
-    <main id="homeView" class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <main id="homeView" class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8">
             
             <!-- 左カラム：ノルマ計算コマンドウィンドウ -->
-            <div class="lg:col-span-5 space-y-6">
+            <div class="lg:col-span-5 space-y-5 sm:space-y-6">
                 
-                <div class="rpg-window p-5 sm:p-6">
+                <div class="rpg-window p-4 sm:p-6">
                     <div class="flex items-center justify-between mb-4 border-b-2 border-white/30 pb-2.5">
                         <h2 class="text-base sm:text-lg font-bold text-white flex items-center">
                             <span class="rpg-cursor text-amber-300 mr-2">▶</span>
@@ -182,26 +182,26 @@
                         <div>
                             <label for="itemNameInput" data-i18n="labelItemName" class="block text-xs font-bold text-amber-300 mb-1.5">◆ もくひょう・アイテムめい（にんい）</label>
                             <input type="text" id="itemNameInput" lang="ja" inputmode="text" onfocus="activateFullWidthInput(this)" placeholder="れい: イベントメダル（くうらんOK）"
-                                class="ime-fullwidth w-full px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-sm focus:outline-none focus:border-amber-400 transition-colors">
+                                class="ime-fullwidth w-full px-3 sm:px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-base sm:text-sm focus:outline-none focus:border-amber-400 transition-colors">
                         </div>
 
                         <!-- 目標数 & 現在の所持数 -->
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                             <div>
                                 <label for="targetAmountInput" class="block text-xs font-bold text-amber-300 mb-1.5"><span data-i18n="labelTargetAmount">◆ もくひょうすう</span> <span class="text-rose-400">*</span></label>
                                 <input type="text" id="targetAmountInput" required inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="れい: 5000 / 1.5Sx"
                                     onfocus="activateHalfWidthInput(this)" oninput="enforceGameNumericInput(this, event); calculateQuota();" oncompositionend="enforceGameNumericInput(this); calculateQuota();"
-                                    class="w-full px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-sm font-bold focus:outline-none focus:border-amber-400 transition-colors">
+                                    class="w-full px-3 sm:px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-base sm:text-sm font-bold focus:outline-none focus:border-amber-400 transition-colors">
                             </div>
                             <div>
                                 <label for="currentAmountInput" class="block text-xs font-bold text-amber-300 mb-1.5"><span data-i18n="labelCurrentAmount">◆ いまの しょじすう</span> <span class="text-rose-400">*</span></label>
                                 <input type="text" id="currentAmountInput" required inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="れい: 1200 / 500Qi"
                                     onfocus="activateHalfWidthInput(this)" oninput="enforceGameNumericInput(this, event); calculateQuota();" oncompositionend="enforceGameNumericInput(this); calculateQuota();"
                                     onkeydown="if(event.key==='Enter' && !event.isComposing){ event.preventDefault(); openCalendarModal('start'); }"
-                                    class="w-full px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-sm font-bold focus:outline-none focus:border-amber-400 transition-colors">
+                                    class="w-full px-3 sm:px-3.5 py-2.5 rounded-md border-2 border-white bg-black text-white text-base sm:text-sm font-bold focus:outline-none focus:border-amber-400 transition-colors">
                             </div>
                         </div>
-                        <p data-i18n="unitInputHint" class="text-[11px] text-cyan-300 -mt-2">
+                        <p data-i18n="unitInputHint" class="text-[11px] text-cyan-300 -mt-2 leading-relaxed">
                             ※ K, M, B, T, Qa, Qi, Sx, Sp, Oc, No, Dc... や aa, ab などのたんいも にゅうりょくできます
                         </p>
 
@@ -211,32 +211,32 @@
                             <input type="hidden" id="recordModeInput" value="daily">
                             <div class="grid grid-cols-2 gap-2">
                                 <button type="button" id="modeBtnDaily" onclick="selectFormRecordMode('daily')"
-                                    class="px-3 py-2 rounded-md border-2 border-amber-400 bg-amber-400/20 text-amber-300 text-xs font-bold text-left transition-colors tap-bounce">
-                                    <div class="flex items-center justify-between">
-                                        <span data-i18n="modeDailyTitle">獲得数を入力</span>
-                                        <i class="fa-solid fa-plus-circle"></i>
+                                    class="px-2.5 sm:px-3 py-2.5 rounded-md border-2 border-amber-400 bg-amber-400/20 text-amber-300 text-xs font-bold text-left transition-colors tap-bounce">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span data-i18n="modeDailyTitle" class="leading-tight">獲得数を入力</span>
+                                        <i class="fa-solid fa-plus-circle shrink-0"></i>
                                     </div>
-                                    <p data-i18n="modeDailyDesc" class="text-[10px] text-slate-300 font-normal mt-0.5">毎日稼いだ分を入力</p>
+                                    <p data-i18n="modeDailyDesc" class="text-[10px] text-slate-300 font-normal mt-1 leading-tight">毎日稼いだ分を入力</p>
                                 </button>
                                 <button type="button" id="modeBtnTotal" onclick="selectFormRecordMode('total')"
-                                    class="px-3 py-2 rounded-md border-2 border-white/50 bg-black text-slate-300 hover:border-cyan-400 text-xs font-bold text-left transition-colors tap-bounce">
-                                    <div class="flex items-center justify-between">
-                                        <span data-i18n="modeTotalTitle">総所持数から逆算</span>
-                                        <i class="fa-solid fa-calculator"></i>
+                                    class="px-2.5 sm:px-3 py-2.5 rounded-md border-2 border-white/50 bg-black text-slate-300 hover:border-cyan-400 text-xs font-bold text-left transition-colors tap-bounce">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span data-i18n="modeTotalTitle" class="leading-tight">総所持数から逆算</span>
+                                        <i class="fa-solid fa-calculator shrink-0"></i>
                                     </div>
-                                    <p data-i18n="modeTotalDesc" class="text-[10px] text-slate-400 font-normal mt-0.5">前日の所持数から自動計算</p>
+                                    <p data-i18n="modeTotalDesc" class="text-[10px] text-slate-400 font-normal mt-1 leading-tight">前日の所持数から自動計算</p>
                                 </button>
                             </div>
                         </div>
 
                         <!-- 開始日 & 終了日 -->
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-amber-300 mb-1.5"><span data-i18n="labelStartDate">◆ かいしび</span> <span class="text-rose-400">*</span></label>
                                 <input type="hidden" id="startDateInput" required>
                                 <button type="button" id="startDateBtn" onclick="openCalendarModal('start')"
-                                    class="w-full px-3 py-2.5 rounded-md border-2 border-white bg-black hover:border-amber-400 text-left text-xs sm:text-sm cursor-pointer focus:outline-none focus:border-amber-400 flex items-center justify-between transition-colors tap-bounce">
-                                    <span id="startDateDisplay" class="text-slate-400">カレンダーを ひらく</span>
+                                    class="w-full px-2.5 sm:px-3 py-2.5 rounded-md border-2 border-white bg-black hover:border-amber-400 text-left text-xs sm:text-sm cursor-pointer focus:outline-none focus:border-amber-400 flex items-center justify-between transition-colors tap-bounce min-h-[42px]">
+                                    <span id="startDateDisplay" class="text-slate-400 truncate">カレンダーを ひらく</span>
                                     <i class="fa-regular fa-calendar text-amber-300 ml-1 shrink-0"></i>
                                 </button>
                             </div>
@@ -244,25 +244,25 @@
                                 <label class="block text-xs font-bold text-amber-300 mb-1.5"><span data-i18n="labelEndDate">◆ しゅうりょうび</span> <span class="text-rose-400">*</span></label>
                                 <input type="hidden" id="endDateInput" required>
                                 <button type="button" id="endDateBtn" onclick="openCalendarModal('end')"
-                                    class="w-full px-3 py-2.5 rounded-md border-2 border-white bg-black hover:border-amber-400 text-left text-xs sm:text-sm cursor-pointer focus:outline-none focus:border-amber-400 flex items-center justify-between transition-colors tap-bounce">
-                                    <span id="endDateDisplay" class="text-slate-400">カレンダーを ひらく</span>
+                                    class="w-full px-2.5 sm:px-3 py-2.5 rounded-md border-2 border-white bg-black hover:border-amber-400 text-left text-xs sm:text-sm cursor-pointer focus:outline-none focus:border-amber-400 flex items-center justify-between transition-colors tap-bounce min-h-[42px]">
+                                    <span id="endDateDisplay" class="text-slate-400 truncate">カレンダーを ひらく</span>
                                     <i class="fa-regular fa-calendar text-amber-300 ml-1 shrink-0"></i>
                                 </button>
                             </div>
                         </div>
 
                         <!-- リアルタイム計算結果パネル -->
-                        <div class="rpg-window-gold p-4 sm:p-5 space-y-3">
-                            <div class="flex items-center justify-between text-xs text-amber-200 border-b border-amber-400/40 pb-2">
+                        <div class="rpg-window-gold p-3.5 sm:p-5 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs text-amber-200 border-b border-amber-400/40 pb-2">
                                 <span><span data-i18n="resRemainingLabel">のこりひつよう</span>: <strong id="resRemaining" class="text-white text-sm">0</strong> <span data-i18n="unitPiece">こ</span></span>
-                                <span class="px-2 py-0.5 bg-amber-400/20 border border-amber-400 text-amber-300 text-xs"><span data-i18n="resDaysPrefix">のこり</span> <strong id="resDays">1</strong> <span data-i18n="unitDay">にち</span></span>
+                                <span class="px-2 py-0.5 bg-amber-400/20 border border-amber-400 text-amber-300 text-xs shrink-0"><span data-i18n="resDaysPrefix">のこり</span> <strong id="resDays">1</strong> <span data-i18n="unitDay">にち</span></span>
                             </div>
 
                             <div class="text-center py-1">
                                 <p data-i18n="resDailyHeader" class="text-xs text-amber-300 font-bold mb-1">【 1にちあたりの へいきんノルマ 】</p>
-                                <div class="flex items-baseline justify-center space-x-1.5">
-                                    <span id="resDailyQuota" class="text-3xl sm:text-4xl font-extrabold text-amber-300 tracking-wider">0</span>
-                                    <span data-i18n="unitPiecePerDay" class="text-sm font-bold text-white">こ / にち</span>
+                                <div class="flex items-baseline justify-center space-x-1.5 flex-wrap">
+                                    <span id="resDailyQuota" class="text-2xl sm:text-4xl font-extrabold text-amber-300 tracking-wider break-all">0</span>
+                                    <span data-i18n="unitPiecePerDay" class="text-xs sm:text-sm font-bold text-white">こ / にち</span>
                                 </div>
                                 <p id="resPerRunText" class="text-xs text-slate-200 mt-2 leading-relaxed">
                                     ▶ もくひょうと しょじすうを いれると けいさんします
@@ -287,7 +287,7 @@
                                 <span class="btn-arrow opacity-100 text-amber-400">▶</span>
                                 <span id="submitBtnText">きろくを ほぞんする</span>
                             </button>
-                            <button type="button" id="cancelEditBtn" data-i18n="cancelBtn" onclick="resetFormMode()" class="hidden px-3.5 py-2.5 bg-black hover:bg-rose-600 text-white border-2 border-white font-bold text-sm rounded-md transition-colors tap-bounce">
+                            <button type="button" id="cancelEditBtn" data-i18n="cancelBtn" onclick="resetFormMode()" class="hidden px-3.5 py-2.5 bg-black hover:bg-rose-600 text-white border-2 border-white font-bold text-sm rounded-md transition-colors tap-bounce shrink-0">
                                 やめる
                             </button>
                         </div>
@@ -296,9 +296,9 @@
 
                 <!-- データ管理（エクスポート・インポート） -->
                 <details class="rpg-window p-4 text-xs">
-                    <summary class="font-bold text-slate-200 cursor-pointer hover:text-amber-300 select-none flex items-center justify-between">
+                    <summary class="font-bold text-slate-200 cursor-pointer hover:text-amber-300 select-none flex items-center justify-between py-0.5">
                         <span data-i18n="storageSettingsTitle">▶ データかんり（バックアップ・ふくげん）</span>
-                        <span data-i18n="openLabel" class="text-[11px] text-amber-300">ひらく</span>
+                        <span data-i18n="openLabel" class="text-[11px] text-amber-300 shrink-0 ml-2">ひらく</span>
                     </summary>
                     <div class="mt-3 pt-3 border-t border-white/30 space-y-2.5">
                         <p data-i18n="storageDesc" class="text-slate-300 leading-relaxed">
@@ -306,10 +306,10 @@
                         </p>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" data-i18n="exportBtn" onclick="exportLocalDataJson()"
-                                class="px-3 py-1.5 rounded-md bg-black hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-400 font-bold transition-colors tap-bounce">
+                                class="px-3 py-2 rounded-md bg-black hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-400 font-bold transition-colors tap-bounce">
                                 <i class="fa-solid fa-download mr-1"></i>JSONでほぞん
                             </button>
-                            <label class="px-3 py-1.5 rounded-md bg-black hover:bg-cyan-400 text-cyan-300 hover:text-black border border-cyan-400 font-bold transition-colors cursor-pointer tap-bounce">
+                            <label class="px-3 py-2 rounded-md bg-black hover:bg-cyan-400 text-cyan-300 hover:text-black border border-cyan-400 font-bold transition-colors cursor-pointer tap-bounce inline-flex items-center">
                                 <i class="fa-solid fa-upload mr-1"></i><span data-i18n="importBtn">JSONからよみこみ</span>
                                 <input type="file" accept=".json,application/json" onchange="importLocalDataJson(event)" class="hidden">
                             </label>
@@ -323,11 +323,11 @@
             <div class="lg:col-span-7">
                 <div class="rpg-window overflow-hidden flex flex-col h-full">
                     
-                    <div class="p-5 border-b-2 border-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0a0f1f]">
-                        <div class="flex items-center space-x-2.5">
-                            <span class="text-amber-300 font-bold">◆</span>
-                            <h2 data-i18n="listTitle" class="text-base sm:text-lg font-bold text-white">きろくされた もくひょういちらん</h2>
-                            <span id="rowCount" class="px-2.5 py-0.5 text-xs font-bold bg-amber-400 text-black rounded-xs">0</span>
+                    <div class="p-4 sm:p-5 border-b-2 border-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#0a0f1f]">
+                        <div class="flex items-center space-x-2 min-w-0">
+                            <span class="text-amber-300 font-bold shrink-0">◆</span>
+                            <h2 data-i18n="listTitle" class="text-base sm:text-lg font-bold text-white truncate">きろくされた もくひょういちらん</h2>
+                            <span id="rowCount" class="px-2.5 py-0.5 text-xs font-bold bg-amber-400 text-black rounded-xs shrink-0">0</span>
                         </div>
                         <div class="flex items-center space-x-3">
                             <span id="lastSyncedLabel" class="text-xs text-slate-300 flex items-center space-x-1">
@@ -337,35 +337,35 @@
                         </div>
                     </div>
 
-                    <div id="bulkActionBar" class="hidden px-5 py-2.5 bg-black border-b-2 border-white/40 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <label class="inline-flex items-center space-x-2 cursor-pointer select-none font-bold text-white hover:text-amber-300">
+                    <div id="bulkActionBar" class="hidden px-4 sm:px-5 py-2.5 bg-black border-b-2 border-white/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <label class="inline-flex items-center space-x-2 cursor-pointer select-none font-bold text-white hover:text-amber-300 py-1">
                             <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this.checked)"
                                 class="w-4 h-4 accent-amber-400 cursor-pointer">
                             <span data-i18n="selectAllLabel">すべて えらぶ</span>
                         </label>
                         <div class="flex items-center space-x-2">
                             <button type="button" id="bulkDeleteSelectedBtn" onclick="confirmBulkDelete('selected')" disabled
-                                class="px-3 py-1.5 rounded-md bg-rose-700 hover:bg-rose-600 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-600 disabled:cursor-not-allowed text-white border border-white font-bold transition-colors flex items-center space-x-1 tap-bounce">
+                                class="px-2.5 sm:px-3 py-1.5 rounded-md bg-rose-700 hover:bg-rose-600 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-600 disabled:cursor-not-allowed text-white border border-white font-bold transition-colors flex items-center space-x-1 tap-bounce">
                                 <span><span data-i18n="deleteSelectedLabel">えらんだものを けす</span> (<span id="selectedCountLabel">0</span>)</span>
                             </button>
                             <button type="button" data-i18n="deleteAllLabel" onclick="confirmBulkDelete('all')"
-                                class="px-3 py-1.5 rounded-md bg-black hover:bg-rose-800 text-rose-300 border border-rose-400 font-bold transition-colors flex items-center space-x-1 tap-bounce">
+                                class="px-2.5 sm:px-3 py-1.5 rounded-md bg-black hover:bg-rose-800 text-rose-300 border border-rose-400 font-bold transition-colors flex items-center space-x-1 tap-bounce">
                                 すべて けす
                             </button>
                         </div>
                     </div>
 
-                    <div id="quickJumpBar" class="hidden px-5 py-2.5 bg-[#0a0f1f] border-b-2 border-white/40 flex items-center gap-2 overflow-x-auto">
+                    <div id="quickJumpBar" class="hidden px-4 sm:px-5 py-2.5 bg-[#0a0f1f] border-b-2 border-white/40 flex items-center gap-2 overflow-x-auto">
                         <span data-i18n="quickJumpLabel" class="text-xs font-bold text-amber-300 shrink-0">
                             ▶ クイックいどう:
                         </span>
                         <div id="quickJumpButtons" class="flex items-center gap-1.5"></div>
                     </div>
 
-                    <div id="itemsListContainer" class="p-5 space-y-4 flex-grow overflow-y-auto"></div>
+                    <div id="itemsListContainer" class="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 flex-grow overflow-y-auto"></div>
 
-                    <div class="border-t-2 border-white/40 bg-[#0a0f1f] px-5 py-3 text-xs text-slate-300 flex items-center justify-between">
-                        <span data-i18n="footerHint">▶ もくひょうを えらぶと ひべつの かくとくきろく がめんへ すすみます</span>
+                    <div class="border-t-2 border-white/40 bg-[#0a0f1f] px-4 sm:px-5 py-3 text-xs text-slate-300 flex items-center justify-between">
+                        <span data-i18n="footerHint" class="leading-relaxed">▶ もくひょうを えらぶと ひべつの かくとくきろく がめんへ すすみます</span>
                     </div>
 
                 </div>
@@ -375,39 +375,39 @@
     </main>
 
     <!-- 目標専用ページ（日別獲得数入力・進捗管理ビュー） -->
-    <section id="detailView" class="hidden relative z-10 flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div class="mb-5 flex items-center justify-between">
-            <button type="button" data-i18n="backToListBtn" onclick="closeGoalDetail()" class="inline-flex items-center space-x-2 px-4 py-2 rounded-md bg-black hover:bg-white text-white hover:text-black font-bold text-sm border-2 border-white transition-colors tap-bounce">
+    <section id="detailView" class="hidden relative z-10 flex-grow max-w-4xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
+        <div class="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-i18n="backToListBtn" onclick="closeGoalDetail()" class="inline-flex items-center space-x-1.5 px-3 sm:px-4 py-2 rounded-md bg-black hover:bg-white text-white hover:text-black font-bold text-xs sm:text-sm border-2 border-white transition-colors tap-bounce">
                 ◀ いちらんへ もどる
             </button>
-            <button type="button" data-i18n="editGoalBtn" onclick="editCurrentDetailGoal()" class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-md bg-black hover:bg-amber-400 text-amber-300 hover:text-black font-bold text-xs border-2 border-amber-400 transition-colors tap-bounce">
+            <button type="button" data-i18n="editGoalBtn" onclick="editCurrentDetailGoal()" class="inline-flex items-center space-x-1.5 px-3 sm:px-3.5 py-2 rounded-md bg-black hover:bg-amber-400 text-amber-300 hover:text-black font-bold text-xs border-2 border-amber-400 transition-colors tap-bounce">
                 ◆ もくひょうすう・きかんを へんこう
             </button>
         </div>
 
         <!-- 目標サマリーカード -->
-        <div class="rpg-window-gold p-5 sm:p-7 mb-6">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b-2 border-amber-400/40 pb-5">
+        <div class="rpg-window-gold p-4 sm:p-7 mb-5 sm:mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b-2 border-amber-400/40 pb-4 sm:pb-5">
                 <div class="flex-1 min-w-0 space-y-2.5">
-                    <div class="flex items-center space-x-2">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <span data-i18n="detailBadge" class="inline-block px-2 py-0.5 text-xs font-bold bg-amber-400 text-black">
                             もくひょう しょうさい
                         </span>
                         <span id="detailRankBadge" class="inline-block px-2 py-0.5 text-xs font-bold bg-black text-amber-300 border border-amber-400">
                             ランク C
                         </span>
-                        <span data-i18n="rankCriteriaHint" class="text-[11px] text-slate-300">
+                        <span data-i18n="rankCriteriaHint" class="text-[10px] sm:text-[11px] text-slate-300">
                             （S:100% / A:70%〜 / B:30%〜 / C:0%〜）
                         </span>
                     </div>
                     <!-- 名前：チェック押下時のみ保存、他の場所クリック時は編集前の値へ自動復元 -->
                     <div>
                         <div id="detailTitleDisplayRow" class="flex items-center space-x-2">
-                            <h2 id="detailTitleText" class="text-xl sm:text-2xl font-bold text-white tracking-wider truncate">
+                            <h2 id="detailTitleText" class="text-lg sm:text-2xl font-bold text-white tracking-wider break-words">
                                 もくひょうめい
                             </h2>
                             <button type="button" onclick="toggleDetailFieldEdit('title', true)"
-                                class="px-2 py-1 rounded-md bg-black hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-400 text-xs font-bold transition-colors tap-bounce shrink-0"
+                                class="px-2.5 py-1.5 rounded-md bg-black hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-400 text-xs font-bold transition-colors tap-bounce shrink-0"
                                 title="なまえを へんしゅう">
                                 <i class="fa-solid fa-pen"></i>
                             </button>
@@ -417,9 +417,9 @@
                                 onfocus="activateFullWidthInput(this)"
                                 onblur="handleDetailFieldBlur('title', event)"
                                 onkeydown="if(event.key==='Enter'){ event.preventDefault(); toggleDetailFieldEdit('title', false, true); } else if(event.key==='Escape'){ event.preventDefault(); cancelDetailFieldEdit('title'); }"
-                                class="ime-fullwidth flex-1 px-3 py-1.5 rounded-md border-2 border-amber-400 bg-black text-lg sm:text-xl font-bold text-white tracking-wider focus:outline-none">
+                                class="ime-fullwidth flex-1 min-w-0 px-3 py-1.5 rounded-md border-2 border-amber-400 bg-black text-base sm:text-xl font-bold text-white tracking-wider focus:outline-none">
                             <button type="button" data-confirm-btn="title" onmousedown="event.preventDefault()" onclick="toggleDetailFieldEdit('title', false, true)"
-                                class="px-3 py-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors tap-bounce shrink-0">
+                                class="px-3 py-2 rounded-md bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors tap-bounce shrink-0">
                                 <i class="fa-solid fa-check mr-1"></i>OK
                             </button>
                         </div>
@@ -432,31 +432,31 @@
                         <div id="detailPeriodDisplayRow" class="inline-flex items-center space-x-2">
                             <span id="detailPeriodText" class="text-white font-bold">2026/1/1 〜 2026/1/7</span>
                             <button type="button" onclick="toggleDetailFieldEdit('period', true)"
-                                class="px-2 py-0.5 rounded-md bg-black hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-400 text-[11px] font-bold transition-colors tap-bounce"
+                                class="px-2 py-1 rounded-md bg-black hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-400 text-[11px] font-bold transition-colors tap-bounce"
                                 title="きかんを へんしゅう">
                                 <i class="fa-solid fa-pen"></i>
                             </button>
                         </div>
                         <div id="detailPeriodEditRow" class="hidden flex flex-wrap items-center gap-1.5">
                             <button type="button" onclick="openCalendarModal('detailStart')"
-                                class="px-2.5 py-1 rounded-md border border-amber-400 bg-black hover:bg-amber-400/20 text-white font-bold inline-flex items-center space-x-1.5 transition-colors tap-bounce">
+                                class="px-2.5 py-1.5 rounded-md border border-amber-400 bg-black hover:bg-amber-400/20 text-white font-bold inline-flex items-center space-x-1.5 transition-colors tap-bounce">
                                 <span id="detailStartDateDisplay">2026/1/1</span>
                                 <i class="fa-regular fa-calendar text-amber-300"></i>
                             </button>
                             <span class="text-amber-200 font-bold">〜</span>
                             <button type="button" onclick="openCalendarModal('detailEnd')"
-                                class="px-2.5 py-1 rounded-md border border-amber-400 bg-black hover:bg-amber-400/20 text-white font-bold inline-flex items-center space-x-1.5 transition-colors tap-bounce">
+                                class="px-2.5 py-1.5 rounded-md border border-amber-400 bg-black hover:bg-amber-400/20 text-white font-bold inline-flex items-center space-x-1.5 transition-colors tap-bounce">
                                 <span id="detailEndDateDisplay">2026/1/7</span>
                                 <i class="fa-regular fa-calendar text-amber-300"></i>
                             </button>
                             <button type="button" data-confirm-btn="period" onclick="toggleDetailFieldEdit('period', false, true)"
-                                class="px-2.5 py-1 rounded-md bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors tap-bounce">
+                                class="px-3 py-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors tap-bounce">
                                 <i class="fa-solid fa-check"></i>
                             </button>
                         </div>
                     </div>
                 </div>
-                <div class="bg-black rounded-md px-4 py-3 text-left sm:text-right border-2 border-white shrink-0">
+                <div class="bg-black rounded-md px-3.5 sm:px-4 py-2.5 sm:py-3 text-left sm:text-right border-2 border-white shrink-0">
                     <span data-i18n="detailDailyLabel" class="block text-xs text-amber-300 font-bold">1にちの もくひょうめやす</span>
                     <div class="flex items-baseline sm:justify-end space-x-1 mt-0.5">
                         <span id="detailDailyQuota" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">0</span>
@@ -466,11 +466,11 @@
                 </div>
             </div>
 
-            <!-- 数値ステータスグリッド（目標数・最初の所持数はチェック押下時のみ確定保存、他所クリック時は前の値へ自動復元） -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 text-center">
+            <!-- 数値ステータスグリッド -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-4 sm:pt-5 text-center">
                 <div class="bg-black border-2 border-white/60 rounded-md p-2.5 flex flex-col justify-center">
                     <div class="flex items-center justify-center space-x-1.5 mb-1">
-                        <span data-i18n="detailTargetLabel" class="text-xs text-slate-300">もくひょうすう</span>
+                        <span data-i18n="detailTargetLabel" class="text-[11px] sm:text-xs text-slate-300">もくひょうすう</span>
                         <button type="button" onclick="toggleDetailFieldEdit('target', true)"
                             class="px-1.5 py-0.5 rounded-xs bg-black hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-400/80 text-[10px] transition-colors tap-bounce"
                             title="もくひょうすうを へんしゅう">
@@ -478,7 +478,7 @@
                         </button>
                     </div>
                     <div id="detailTargetDisplayRow">
-                        <span id="detailTargetText" class="text-base sm:text-xl font-bold text-amber-300">0</span>
+                        <span id="detailTargetText" class="text-sm sm:text-xl font-bold text-amber-300 break-all">0</span>
                     </div>
                     <div id="detailTargetEditRow" class="hidden flex items-center space-x-1">
                         <input type="text" id="detailTargetInput" inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -487,16 +487,16 @@
                             oncompositionend="enforceGameNumericInput(this);"
                             onblur="handleDetailFieldBlur('target', event)"
                             onkeydown="if(event.key==='Enter'){ event.preventDefault(); toggleDetailFieldEdit('target', false, true); } else if(event.key==='Escape'){ event.preventDefault(); cancelDetailFieldEdit('target'); }"
-                            class="w-full px-1.5 py-1 rounded-xs border border-amber-400 bg-black text-center text-base font-bold text-amber-300 focus:outline-none">
+                            class="w-full min-w-0 px-1.5 py-1 rounded-xs border border-amber-400 bg-black text-center text-base font-bold text-amber-300 focus:outline-none">
                         <button type="button" data-confirm-btn="target" onmousedown="event.preventDefault()" onclick="toggleDetailFieldEdit('target', false, true)"
-                            class="px-2 py-1 rounded-xs bg-amber-400 text-black font-bold text-xs shrink-0">
+                            class="px-2 py-1.5 rounded-xs bg-amber-400 text-black font-bold text-xs shrink-0">
                             <i class="fa-solid fa-check"></i>
                         </button>
                     </div>
                 </div>
                 <div class="bg-black border-2 border-white/60 rounded-md p-2.5 flex flex-col justify-center">
                     <div class="flex items-center justify-center space-x-1.5 mb-1">
-                        <span data-i18n="detailInitialLabel" class="text-xs text-slate-300">さいしょの しょじすう</span>
+                        <span data-i18n="detailInitialLabel" class="text-[11px] sm:text-xs text-slate-300">さいしょの しょじすう</span>
                         <button type="button" onclick="toggleDetailFieldEdit('base', true)"
                             class="px-1.5 py-0.5 rounded-xs bg-black hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-400/80 text-[10px] transition-colors tap-bounce"
                             title="さいしょの しょじすうを へんしゅう">
@@ -504,7 +504,7 @@
                         </button>
                     </div>
                     <div id="detailBaseDisplayRow">
-                        <span id="detailBaseText" class="text-base sm:text-xl font-bold text-white">0</span>
+                        <span id="detailBaseText" class="text-sm sm:text-xl font-bold text-white break-all">0</span>
                     </div>
                     <div id="detailBaseEditRow" class="hidden flex items-center space-x-1">
                         <input type="text" id="detailBaseAmountInput" inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -513,25 +513,25 @@
                             oncompositionend="enforceGameNumericInput(this);"
                             onblur="handleDetailFieldBlur('base', event)"
                             onkeydown="if(event.key==='Enter'){ event.preventDefault(); toggleDetailFieldEdit('base', false, true); } else if(event.key==='Escape'){ event.preventDefault(); cancelDetailFieldEdit('base'); }"
-                            class="w-full px-1.5 py-1 rounded-xs border border-amber-400 bg-black text-center text-base font-bold text-white focus:outline-none">
+                            class="w-full min-w-0 px-1.5 py-1 rounded-xs border border-amber-400 bg-black text-center text-base font-bold text-white focus:outline-none">
                         <button type="button" data-confirm-btn="base" onmousedown="event.preventDefault()" onclick="toggleDetailFieldEdit('base', false, true)"
-                            class="px-2 py-1 rounded-xs bg-amber-400 text-black font-bold text-xs shrink-0">
+                            class="px-2 py-1.5 rounded-xs bg-amber-400 text-black font-bold text-xs shrink-0">
                             <i class="fa-solid fa-check"></i>
                         </button>
                     </div>
                 </div>
                 <div class="bg-black border-2 border-white/60 rounded-md p-2.5 flex flex-col justify-center">
-                    <span data-i18n="detailCurrentLabel" class="block text-xs text-slate-300 mb-1">いまの ごうけい</span>
-                    <span id="detailCurrentTotal" class="text-base sm:text-xl font-bold text-emerald-300">0</span>
+                    <span data-i18n="detailCurrentLabel" class="block text-[11px] sm:text-xs text-slate-300 mb-1">いまの ごうけい</span>
+                    <span id="detailCurrentTotal" class="text-sm sm:text-xl font-bold text-emerald-300 break-all">0</span>
                 </div>
                 <div class="bg-black border-2 border-white/60 rounded-md p-2.5 flex flex-col justify-center">
-                    <span data-i18n="detailRemainingLabel" class="block text-xs text-slate-300 mb-1">あと ひつよう</span>
-                    <span id="detailRemainingTotal" class="text-base sm:text-xl font-bold text-rose-300">0</span>
+                    <span data-i18n="detailRemainingLabel" class="block text-[11px] sm:text-xs text-slate-300 mb-1">あと ひつよう</span>
+                    <span id="detailRemainingTotal" class="text-sm sm:text-xl font-bold text-rose-300 break-all">0</span>
                 </div>
             </div>
 
             <!-- 全体進捗ゲージ -->
-            <div class="mt-5">
+            <div class="mt-4 sm:mt-5">
                 <div class="flex justify-between text-xs text-amber-200 mb-1.5">
                     <span data-i18n="detailProgressLabel" class="font-bold">ぜんたいの たっせいど</span>
                     <span id="detailProgressPercent" class="font-bold text-emerald-300">0.0%</span>
@@ -544,16 +544,16 @@
 
         <!-- 日付ごとの入手量入力リスト -->
         <div class="rpg-window overflow-hidden">
-            <div class="p-5 border-b-2 border-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0a0f1f]">
+            <div class="p-4 sm:p-5 border-b-2 border-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0a0f1f]">
                 <div>
                     <h3 class="text-base sm:text-lg font-bold text-white flex items-center">
                         <span class="rpg-cursor text-amber-300 mr-2">▶</span>
                         <span data-i18n="dailyListTitle">ひべつ かくとくきろく</span>
                     </h3>
-                    <p data-i18n="dailyListDesc" class="text-xs text-slate-300 mt-0.5">数字を入力したあと、右の「✓」ボタン（または上の保存ボタン）で確定・記録します</p>
+                    <p data-i18n="dailyListDesc" class="text-xs text-slate-300 mt-0.5 leading-relaxed">数字を入力したあと、右の「✓」ボタン（または上の保存ボタン）で確定・記録します</p>
                 </div>
-                <div class="flex items-center space-x-2 shrink-0">
-                    <div id="detailAutoSaveStatus" class="px-3 py-1.5 rounded-md bg-black text-emerald-300 border-2 border-emerald-400 text-xs font-bold flex items-center space-x-1.5">
+                <div class="flex items-center justify-between sm:justify-end space-x-2 shrink-0">
+                    <div id="detailAutoSaveStatus" class="px-2.5 sm:px-3 py-1.5 rounded-md bg-black text-emerald-300 border-2 border-emerald-400 text-xs font-bold flex items-center space-x-1.5">
                         <span>● 保存済み</span>
                     </div>
                     <button type="button" id="manualSaveDetailBtn" onclick="saveDetailLogsToLocal(false)"
@@ -565,42 +565,42 @@
             </div>
 
             <!-- モード切替＆逆算計算バー -->
-            <div class="px-5 py-2.5 bg-black border-b-2 border-white/40 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+            <div class="px-4 sm:px-5 py-2.5 bg-black border-b-2 border-white/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-amber-200">
                 <div class="flex flex-wrap items-center gap-2">
                     <span data-i18n="detailModeSwitchLabel" class="font-bold text-white">記録モード:</span>
                     <input type="hidden" id="detailRecordModeInput" value="daily">
                     <div class="inline-flex rounded-md border border-white/60 overflow-hidden">
                         <button type="button" id="detailModeBtnDaily" onclick="setDetailRecordMode('daily')"
-                            class="px-2.5 py-1 text-xs font-bold bg-amber-400 text-black transition-colors">
+                            class="px-2.5 py-1.5 text-xs font-bold bg-amber-400 text-black transition-colors">
                             <span data-i18n="modeDailyTitle">獲得数を入力</span>
                         </button>
                         <button type="button" id="detailModeBtnTotal" onclick="setDetailRecordMode('total')"
-                            class="px-2.5 py-1 text-xs font-bold bg-black text-slate-300 hover:text-white transition-colors">
+                            class="px-2.5 py-1.5 text-xs font-bold bg-black text-slate-300 hover:text-white transition-colors">
                             <span data-i18n="modeTotalTitle">総所持数から逆算</span>
                         </button>
                     </div>
                 </div>
                 <button type="button" onclick="openForgotCountModal()"
-                    class="px-3 py-1.5 rounded-md bg-cyan-950 hover:bg-cyan-400 text-cyan-200 hover:text-black border border-cyan-400 font-bold transition-colors flex items-center space-x-1.5 tap-bounce shrink-0">
+                    class="w-full sm:w-auto justify-center px-3 py-2 sm:py-1.5 rounded-md bg-cyan-950 hover:bg-cyan-400 text-cyan-200 hover:text-black border border-cyan-400 font-bold transition-colors flex items-center space-x-1.5 tap-bounce shrink-0">
                     <i class="fa-solid fa-calculator"></i>
                     <span data-i18n="forgotCountBtn">総所持数から増加分を自動計算</span>
                 </button>
             </div>
 
             <!-- 日程一覧コンテナ -->
-            <div id="detailDateList" class="divide-y-2 divide-white/20 max-h-[540px] overflow-y-auto"></div>
+            <div id="detailDateList" class="divide-y-2 divide-white/20 max-h-[60vh] sm:max-h-[540px] overflow-y-auto"></div>
         </div>
     </section>
 
     <!-- 削除確認モーダル -->
     <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-        <div class="rpg-window max-w-sm w-full p-6">
+        <div class="rpg-window max-w-sm w-full p-5 sm:p-6">
             <div class="flex items-center space-x-2 text-rose-400 mb-3 border-b border-white/30 pb-2">
                 <span class="rpg-cursor">▶</span>
                 <h3 data-i18n="deleteModalTitle" class="text-lg font-bold text-white">きろくを けす</h3>
             </div>
             <p class="text-sm text-white mb-5 leading-relaxed">
-                「<strong id="deleteTargetName" class="text-amber-300"></strong>」<span data-i18n="deleteModalConfirm">の きろくを けして よろしいですか？</span><br>
+                「<strong id="deleteTargetName" class="text-amber-300 break-all"></strong>」<span data-i18n="deleteModalConfirm">の きろくを けして よろしいですか？</span><br>
                 <span data-i18n="deleteModalWarn" class="text-xs text-slate-400">※けした きろくは もとには もどりません。</span>
             </p>
             <div class="flex space-x-3 justify-end">
@@ -615,24 +615,24 @@
     </div>
 
     <!-- カスタムカレンダー選択モーダル -->
-    <div id="calendarModal" onclick="if(event.target===this) closeCalendarModal()" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-        <div class="rpg-window max-w-xs sm:max-w-sm w-full p-5">
+    <div id="calendarModal" onclick="if(event.target===this) closeCalendarModal()" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-4">
+        <div class="rpg-window max-w-sm w-full p-4 sm:p-5">
             <div class="flex items-center justify-between border-b-2 border-white/30 pb-2.5 mb-3">
                 <div class="flex items-center space-x-2">
                     <span class="rpg-cursor text-amber-300">▶</span>
                     <h3 id="calendarModalTitle" class="text-base font-bold text-white">ひづけを えらぶ</h3>
                 </div>
-                <button type="button" data-i18n="closeBtn" onclick="closeCalendarModal()" class="text-xs font-bold text-slate-300 hover:text-amber-300 px-2 py-1 border border-white/50 rounded-md">
+                <button type="button" data-i18n="closeBtn" onclick="closeCalendarModal()" class="text-xs font-bold text-slate-300 hover:text-amber-300 px-2.5 py-1.5 border border-white/50 rounded-md">
                     とじる
                 </button>
             </div>
 
             <div class="flex items-center justify-between mb-3 bg-black border-2 border-white/60 rounded-md px-2 py-1.5">
-                <button type="button" data-i18n="prevMonthBtn" onclick="changeCalendarMonth(-1)" class="px-2.5 py-1 text-xs font-bold text-white hover:bg-amber-400 hover:text-black rounded-xs transition-colors tap-bounce">
+                <button type="button" data-i18n="prevMonthBtn" onclick="changeCalendarMonth(-1)" class="px-2.5 py-1.5 text-xs font-bold text-white hover:bg-amber-400 hover:text-black rounded-xs transition-colors tap-bounce">
                     ◀ まえのつき
                 </button>
                 <span id="calendarMonthLabel" class="text-sm font-bold text-amber-300">2026ねん 12がつ</span>
-                <button type="button" data-i18n="nextMonthBtn" onclick="changeCalendarMonth(1)" class="px-2.5 py-1 text-xs font-bold text-white hover:bg-amber-400 hover:text-black rounded-xs transition-colors tap-bounce">
+                <button type="button" data-i18n="nextMonthBtn" onclick="changeCalendarMonth(1)" class="px-2.5 py-1.5 text-xs font-bold text-white hover:bg-amber-400 hover:text-black rounded-xs transition-colors tap-bounce">
                     つぎのつき ▶
                 </button>
             </div>
@@ -650,10 +650,10 @@
             <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
 
             <div class="mt-4 pt-3 border-t border-white/30 flex items-center justify-between text-xs">
-                <button type="button" data-i18n="selectTodayBtn" onclick="selectCalendarToday()" class="px-3 py-1.5 bg-black hover:bg-white text-amber-300 hover:text-black border border-amber-400 rounded-md font-bold transition-colors tap-bounce">
+                <button type="button" data-i18n="selectTodayBtn" onclick="selectCalendarToday()" class="px-3.5 py-2 bg-black hover:bg-white text-amber-300 hover:text-black border border-amber-400 rounded-md font-bold transition-colors tap-bounce">
                     今日を選ぶ
                 </button>
-                <button type="button" data-i18n="clearBtn" onclick="clearCalendarSelection()" class="px-3 py-1.5 bg-black hover:bg-rose-700 text-slate-300 hover:text-white border border-white/50 rounded-md font-bold transition-colors tap-bounce">
+                <button type="button" data-i18n="clearBtn" onclick="clearCalendarSelection()" class="px-3.5 py-2 bg-black hover:bg-rose-700 text-slate-300 hover:text-white border border-white/50 rounded-md font-bold transition-colors tap-bounce">
                     クリア
                 </button>
             </div>
@@ -661,14 +661,14 @@
     </div>
 
     <!-- 総所持数から増加分を自動計算モーダル -->
-    <div id="forgotCountModal" onclick="if(event.target===this) closeForgotCountModal()" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-        <div class="rpg-window max-w-md w-full p-5 sm:p-6">
+    <div id="forgotCountModal" onclick="if(event.target===this) closeForgotCountModal()" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-4">
+        <div class="rpg-window max-w-md w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b-2 border-white/30 pb-2.5 mb-4">
-                <div class="flex items-center space-x-2">
-                    <span class="rpg-cursor text-cyan-300">▶</span>
-                    <h3 data-i18n="forgotModalTitle" class="text-base sm:text-lg font-bold text-white">総所持数から増加分を自動計算</h3>
+                <div class="flex items-center space-x-2 min-w-0">
+                    <span class="rpg-cursor text-cyan-300 shrink-0">▶</span>
+                    <h3 data-i18n="forgotModalTitle" class="text-sm sm:text-lg font-bold text-white truncate">総所持数から増加分を自動計算</h3>
                 </div>
-                <button type="button" data-i18n="closeBtn" onclick="closeForgotCountModal()" class="text-xs font-bold text-slate-300 hover:text-amber-300 px-2 py-1 border border-white/50 rounded-md">
+                <button type="button" data-i18n="closeBtn" onclick="closeForgotCountModal()" class="text-xs font-bold text-slate-300 hover:text-amber-300 px-2.5 py-1.5 border border-white/50 rounded-md shrink-0 ml-2">
                     閉じる
                 </button>
             </div>
@@ -689,7 +689,7 @@
                     </label>
                     <input type="text" id="forgotActualTotalInput" inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: 1250000 / 1.8Sx"
                         onfocus="activateHalfWidthInput(this)" oninput="enforceGameNumericInput(this, event); updateForgotCountPreview();" oncompositionend="enforceGameNumericInput(this); updateForgotCountPreview();"
-                        class="w-full px-3.5 py-2.5 rounded-md border-2 border-cyan-400 bg-black text-white text-sm font-bold focus:outline-none focus:border-amber-400">
+                        class="w-full px-3.5 py-2.5 rounded-md border-2 border-cyan-400 bg-black text-white text-base sm:text-sm font-bold focus:outline-none focus:border-amber-400">
                 </div>
 
                 <div>
@@ -697,25 +697,25 @@
                         ◆ どこに記録しますか？
                     </label>
                     <select id="forgotTargetModeSelect" onchange="updateForgotCountPreview()"
-                        class="w-full px-3 py-2.5 rounded-md border-2 border-white bg-black text-white text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-400">
+                        class="w-full px-3 py-2.5 rounded-md border-2 border-white bg-black text-white text-sm font-bold focus:outline-none focus:border-amber-400">
                     </select>
                 </div>
 
                 <div class="rpg-window-gold p-3.5 text-center space-y-1">
                     <span data-i18n="forgotDiffPreviewLabel" class="block text-amber-200">自動計算された増加分（獲得数）</span>
-                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-300">
+                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-300 break-all">
                         +<span id="forgotDiffAmountText">0</span> <span data-i18n="unitPiece" class="text-xs text-white">個</span>
                     </div>
-                    <p id="forgotSplitNoteText" class="text-[11px] text-slate-300"></p>
+                    <p id="forgotSplitNoteText" class="text-[11px] text-slate-300 leading-relaxed"></p>
                 </div>
 
                 <div class="flex space-x-2 pt-1">
                     <button type="button" id="applyForgotCountBtn" data-i18n="forgotApplyBtn" onclick="applyForgotCountResult()"
-                        class="flex-1 py-2.5 px-4 bg-cyan-400 hover:bg-cyan-300 text-black font-bold text-sm rounded-md transition-colors tap-bounce">
+                        class="flex-1 py-2.5 px-3 sm:px-4 bg-cyan-400 hover:bg-cyan-300 text-black font-bold text-xs sm:text-sm rounded-md transition-colors tap-bounce">
                         この内容で自動入力する
                     </button>
                     <button type="button" data-i18n="cancelBtn" onclick="closeForgotCountModal()"
-                        class="px-3.5 py-2.5 bg-black hover:bg-rose-700 text-white border border-white font-bold text-sm rounded-md transition-colors tap-bounce">
+                        class="px-3.5 py-2.5 bg-black hover:bg-rose-700 text-white border border-white font-bold text-xs sm:text-sm rounded-md transition-colors tap-bounce shrink-0">
                         やめる
                     </button>
                 </div>
@@ -1657,7 +1657,7 @@
                 return `
                     <div class="p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${isToday ? 'bg-amber-400/10' : 'bg-black/40'} hover:bg-white/5 transition-colors">
                         <div class="min-w-0 flex-1">
-                            <div class="flex items-center space-x-2">
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                                 <span class="text-xs font-bold px-1.5 py-0.5 rounded-xs ${isToday ? 'bg-amber-400 text-black' : 'bg-white/10 text-slate-300'}">
                                     Day ${idx + 1}
                                 </span>
@@ -1665,35 +1665,39 @@
                                 ${isToday ? `<span class="text-[10px] font-bold text-amber-300 border border-amber-400 px-1.5 py-0.2 rounded-xs">${isKanji ? '今日' : 'きょう'}</span>` : ''}
                                 <span id="day-calc-gained-${dStr}" class="hidden text-[11px] font-bold text-cyan-300"></span>
                             </div>
-                            <div id="day-pace-${dStr}" class="text-xs text-slate-300 mt-1"></div>
+                            <div id="day-pace-${dStr}" class="text-xs text-slate-300 mt-1 leading-relaxed"></div>
                         </div>
 
-                        <div class="flex items-center justify-end space-x-2 shrink-0">
-                            <span id="day-mode-tag-${dStr}" class="text-[11px] font-bold ${recordMode === 'total' ? 'text-cyan-300' : 'text-amber-300'}">
-                                ${recordMode === 'total' ? (isKanji ? '総所持' : 'そうしょじ') : '+'}
-                            </span>
-                            <input type="text" data-date="${dStr}" value="${escapeHtml(val)}"
-                                inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
-                                placeholder="${recordMode === 'total' ? t('totalInputPlaceholder') : t('inputPlaceholder')}"
-                                onfocus="activateHalfWidthInput(this)"
-                                oninput="enforceGameNumericInput(this, event); onDetailInputChanged();"
-                                oncompositionend="enforceGameNumericInput(this); onDetailInputChanged();"
-                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); confirmDayInput('${dStr}'); }"
-                                class="detail-day-input w-28 sm:w-32 px-3 py-2 rounded-md border-2 border-white/50 bg-black text-slate-400 text-right text-sm font-bold placeholder:font-normal placeholder:text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400 transition-colors">
-                            <button type="button" id="confirm-btn-${dStr}" onclick="confirmDayInput('${dStr}')"
-                                class="px-2.5 py-2 rounded-md bg-emerald-400 hover:bg-emerald-300 text-black border border-white text-xs font-bold transition-colors flex items-center space-x-1 tap-bounce"
-                                title="${isKanji ? 'この日の記録を確定して保存' : 'このひの きろくを かくていして ほぞん'}">
-                                <i class="fa-solid fa-check"></i>
-                            </button>
-                            <button type="button" onclick="openForgotCountModal('${dStr}')"
-                                class="px-2 py-1.5 rounded-md bg-cyan-950 hover:bg-cyan-400 text-cyan-200 hover:text-black border border-cyan-400/80 text-[11px] font-bold transition-colors tap-bounce"
-                                title="${isKanji ? 'この日の総所持数から逆算' : 'このひの そうしょじすうから ぎゃくさん'}">
-                                ${t('forgotQuickBtn')}
-                            </button>
-                            <button type="button" id="clear-btn-${dStr}" onclick="clearDayInput('${dStr}')"
-                                class="opacity-0 pointer-events-none px-2.5 py-1.5 rounded-md bg-black hover:bg-rose-700 text-white border border-white text-xs font-bold transition-all flex items-center space-x-1 tap-bounce">
-                                <span>${t('resetDayBtn')}</span>
-                            </button>
+                        <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
+                            <div class="flex items-center space-x-1.5 flex-1 sm:flex-initial min-w-0">
+                                <span id="day-mode-tag-${dStr}" class="text-[11px] font-bold shrink-0 ${recordMode === 'total' ? 'text-cyan-300' : 'text-amber-300'}">
+                                    ${recordMode === 'total' ? (isKanji ? '総所持' : 'そうしょじ') : '+'}
+                                </span>
+                                <input type="text" data-date="${dStr}" value="${escapeHtml(val)}"
+                                    inputmode="decimal" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
+                                    placeholder="${recordMode === 'total' ? t('totalInputPlaceholder') : t('inputPlaceholder')}"
+                                    onfocus="activateHalfWidthInput(this)"
+                                    oninput="enforceGameNumericInput(this, event); onDetailInputChanged();"
+                                    oncompositionend="enforceGameNumericInput(this); onDetailInputChanged();"
+                                    onkeydown="if(event.key==='Enter'){ event.preventDefault(); confirmDayInput('${dStr}'); }"
+                                    class="detail-day-input flex-1 sm:flex-initial w-full sm:w-32 min-w-0 px-2.5 sm:px-3 py-2 rounded-md border-2 border-white/50 bg-black text-slate-400 text-right text-base sm:text-sm font-bold placeholder:font-normal placeholder:text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400 transition-colors">
+                            </div>
+                            <div class="flex items-center space-x-1.5 shrink-0">
+                                <button type="button" id="confirm-btn-${dStr}" onclick="confirmDayInput('${dStr}')"
+                                    class="px-3 py-2 rounded-md bg-emerald-400 hover:bg-emerald-300 text-black border border-white text-xs font-bold transition-colors flex items-center justify-center tap-bounce"
+                                    title="${isKanji ? 'この日の記録を確定して保存' : 'このひの きろくを かくていして ほぞん'}">
+                                    <i class="fa-solid fa-check"></i>
+                                </button>
+                                <button type="button" onclick="openForgotCountModal('${dStr}')"
+                                    class="px-2 py-2 rounded-md bg-cyan-950 hover:bg-cyan-400 text-cyan-200 hover:text-black border border-cyan-400/80 text-[11px] font-bold transition-colors tap-bounce whitespace-nowrap"
+                                    title="${isKanji ? 'この日の総所持数から逆算' : 'このひの そうしょじすうから ぎゃくさん'}">
+                                    ${t('forgotQuickBtn')}
+                                </button>
+                                <button type="button" id="clear-btn-${dStr}" onclick="clearDayInput('${dStr}')"
+                                    class="opacity-0 pointer-events-none px-2 py-2 rounded-md bg-black hover:bg-rose-700 text-white border border-white text-[11px] sm:text-xs font-bold transition-all flex items-center tap-bounce whitespace-nowrap">
+                                    <span>${t('resetDayBtn')}</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1933,12 +1937,12 @@
                     loggedTotal += dayGained;
 
                     const activeBorder = recordMode === 'total' ? 'border-cyan-400 text-cyan-200' : 'border-amber-400 text-amber-300';
-                    input.className = `detail-day-input w-28 sm:w-32 px-3 py-2 rounded-md border-2 ${activeBorder} bg-black text-right text-sm font-bold placeholder:font-normal placeholder:text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400 transition-colors`;
-                    if (clearBtn) clearBtn.className = 'opacity-100 pointer-events-auto px-2.5 py-1.5 rounded-md bg-black hover:bg-rose-700 text-white border border-white text-xs font-bold transition-all flex items-center space-x-1 tap-bounce';
+                    input.className = `detail-day-input flex-1 sm:flex-initial w-full sm:w-32 min-w-0 px-2.5 sm:px-3 py-2 rounded-md border-2 ${activeBorder} bg-black text-right text-base sm:text-sm font-bold placeholder:font-normal placeholder:text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400 transition-colors`;
+                    if (clearBtn) clearBtn.className = 'opacity-100 pointer-events-auto px-2 py-2 rounded-md bg-black hover:bg-rose-700 text-white border border-white text-[11px] sm:text-xs font-bold transition-all flex items-center tap-bounce whitespace-nowrap';
                 } else {
                     if (calcGainedEl) calcGainedEl.classList.add('hidden');
-                    input.className = 'detail-day-input w-28 sm:w-32 px-3 py-2 rounded-md border-2 border-white/50 bg-black text-slate-400 text-right text-sm font-bold placeholder:font-normal placeholder:text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400 transition-colors';
-                    if (clearBtn) clearBtn.className = 'opacity-0 pointer-events-none px-2.5 py-1.5 rounded-md bg-black hover:bg-rose-700 text-white border border-white text-xs font-bold transition-all flex items-center space-x-1 tap-bounce';
+                    input.className = 'detail-day-input flex-1 sm:flex-initial w-full sm:w-32 min-w-0 px-2.5 sm:px-3 py-2 rounded-md border-2 border-white/50 bg-black text-slate-400 text-right text-base sm:text-sm font-bold placeholder:font-normal placeholder:text-xs placeholder:text-slate-500 focus:outline-none focus:border-amber-400 transition-colors';
+                    if (clearBtn) clearBtn.className = 'opacity-0 pointer-events-none px-2 py-2 rounded-md bg-black hover:bg-rose-700 text-white border border-white text-[11px] sm:text-xs font-bold transition-all flex items-center tap-bounce whitespace-nowrap';
                 }
             });
 
